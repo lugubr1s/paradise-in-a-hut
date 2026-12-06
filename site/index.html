@@ -76,6 +76,8 @@
 }
 
 *,*::before,*::after{box-sizing:border-box;}
+a,button,[role="button"]{touch-action:manipulation;}
+html{-webkit-text-size-adjust:100%;}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
 *{ -webkit-tap-highlight-color:transparent; }
 body{
@@ -185,7 +187,7 @@ body.menu-open{overflow:hidden;}
 
 /* hero */
 .hero{
-  position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;
+  position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;
   color:#F6F4EA;background:#142a2e;isolation:isolate;
 }
 .hero-bg{
@@ -1051,21 +1053,63 @@ textarea.input{min-height:104px;resize:vertical;}
     if(menuToggle){ menuToggle.setAttribute("aria-expanded", "true"); }
     if(menuClose){ menuClose.focus(); }
   }
-  function closeMenu(){
+  var returnFocusOnClose = true;
+
+  function focusToggle(){
+    if(!menuToggle){ return; }
+    try { menuToggle.focus({ preventScroll: true }); }
+    catch(err){ menuToggle.focus(); }
+  }
+
+  function cleanupMenu(restoreFocus){
+    document.body.classList.remove("menu-open");
+    if(menuToggle){ menuToggle.setAttribute("aria-expanded", "false"); }
+    if(restoreFocus){ focusToggle(); }
+  }
+
+  function closeMenu(restoreFocus){
     if(!menu){ return; }
-    if(menu.open){ menu.close(); }
-    else { menu.removeAttribute("open"); }
+    var shouldFocus = restoreFocus !== false;
+    returnFocusOnClose = shouldFocus;
+    if(menu.open && typeof menu.close === "function"){
+      menu.close();
+    } else if(menu.hasAttribute("open")){
+      menu.removeAttribute("open");
+      cleanupMenu(shouldFocus);
+    }
   }
   if(menu && menuToggle){
     menuToggle.addEventListener("click", openMenu);
-    menuClose.addEventListener("click", closeMenu);
+    menuClose.addEventListener("click", function(){ closeMenu(true); });
     menu.addEventListener("close", function(){
-      document.body.classList.remove("menu-open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.focus();
+      var shouldFocus = returnFocusOnClose;
+      returnFocusOnClose = true;
+      cleanupMenu(shouldFocus);
     });
     menu.querySelectorAll("a").forEach(function(link){
-      link.addEventListener("click", function(){ menu.close(); });
+      link.addEventListener("click", function(event){
+        var href = link.getAttribute("href") || "";
+        if(href.charAt(0) !== "#"){
+          window.setTimeout(function(){ closeMenu(false); }, 0);
+          return;
+        }
+        var target = document.getElementById(href.slice(1));
+        if(!target){ closeMenu(false); return; }
+        event.preventDefault();
+        closeMenu(false);
+        window.setTimeout(function(){
+          if(window.location.hash !== href){ window.location.hash = href; }
+          target.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" });
+          target.setAttribute("tabindex", "-1");
+          try { target.focus({ preventScroll: true }); }
+          catch(err){ target.focus(); }
+        }, 60);
+      });
+    });
+    document.addEventListener("keydown", function(event){
+      if(event.key !== "Escape"){ return; }
+      if(menu.open && typeof menu.showModal === "function"){ return; }
+      if(menu.hasAttribute("open")){ closeMenu(true); }
     });
   }
 
