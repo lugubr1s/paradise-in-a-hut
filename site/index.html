@@ -283,6 +283,8 @@ body.menu-open{overflow:hidden;}
 .houses-info{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:64px;padding-top:48px;border-top:1px solid var(--line);}
 .houses-copy h3{margin-bottom:16px;}
 .houses-copy p{color:var(--ink-soft);max-width:47ch;}
+.houses-copy .note{margin-top:18px;max-width:47ch;color:var(--mute);}
+.houses-copy .note strong{font-weight:600;color:var(--ink);}
 .spec-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line);}
 .spec-group h4{font-family:var(--sans);font-size:.75rem;font-weight:700;line-height:1.3;color:var(--ink);margin:0 0 10px;letter-spacing:0;}
 .spec-group ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;}
@@ -395,6 +397,8 @@ textarea.input{min-height:104px;resize:vertical;}
 .form-actions{display:grid;gap:12px;margin-top:4px;}
 .form-actions .btn{width:100%;}
 .form-note{font-size:.8125rem;line-height:1.5;color:var(--mute);max-width:52ch;}
+.form-consent{margin:0;max-width:52ch;font-size:.8125rem;line-height:1.5;color:var(--ink-soft);}
+.rules-placeholder{color:var(--accent-dark);border-bottom:1px dashed currentColor;white-space:nowrap;}
 .status{margin-top:8px;padding:16px 20px;border:1px solid var(--accent);background:#FBF3EE;font-size:.9375rem;line-height:1.5;color:var(--ink);}
 .status a{color:var(--accent-dark);font-weight:600;}
 .contact-card{background:var(--paper-deep);padding:32px;border-top:2px solid var(--accent);}
@@ -668,13 +672,13 @@ textarea.input{min-height:104px;resize:vertical;}
     <div class="houses-info">
       <div class="houses-copy">
         <h3>Как устроен домик</h3>
-        <p>На первом уровне одна спальная зона и душевая, на втором ещё одна под скатом крыши. Высокие потолки, большие треугольные окна, кондиционер и холодильник. Наверху удобно детям, внизу спокойно взрослым.</p>
+        <p>На первом уровне одна спальная зона и душевая, на втором ещё одна под скатом крыши. Высокие потолки, большие треугольные окна. Наверху удобно детям, внизу спокойно взрослым.</p>
         <div class="spec-groups">
           <div class="spec-group">
             <h4>Сон</h4>
             <ul>
               <li>Две спальные зоны на разных уровнях</li>
-              <li>Удобные матрасы, бельё и полотенца</li>
+              <li>Удобные матрасы и бельё</li>
             </ul>
           </div>
           <div class="spec-group">
@@ -682,21 +686,25 @@ textarea.input{min-height:104px;resize:vertical;}
             <ul>
               <li>Большая душевая</li>
               <li>Горячая вода без перебоев</li>
-              <li>Фен и сушилка</li>
+              <li>Полотенца</li>
+              <li>Фен</li>
+              <li>Шампунь и кондиционер</li>
             </ul>
           </div>
           <div class="spec-group">
-            <h4>Комфорт</h4>
+            <h4>В домике</h4>
             <ul>
-              <li>Высокие потолки и большие окна</li>
-              <li>Кондиционер и холодильник</li>
-              <li>Чайник и мини-бар</li>
-              <li>Wi-Fi на территории</li>
-              <li>Можно приехать с питомцем</li>
-              <li>Парковка на территории</li>
+              <li>Смарт-ТВ</li>
+              <li>Wi-Fi</li>
+              <li>Сплит-система</li>
+              <li>Холодильник с морозильником</li>
+              <li>Чайник</li>
+              <li>Посуда</li>
+              <li>Стол и стулья для 4 гостей</li>
             </ul>
           </div>
         </div>
+        <p class="note"><strong>На территории:</strong> парковка. Можно приехать с питомцем.</p>
       </div>
       <aside class="houses-aside">
         <figure class="houses-quote">
@@ -944,7 +952,10 @@ textarea.input{min-height:104px;resize:vertical;}
 
         <div class="form-actions">
           <button class="btn btn-primary" type="submit">Отправить в WhatsApp</button>
-          <p class="form-note">Откроется WhatsApp с готовым сообщением. Это не автоматическая бронь: даты подтверждаем мы. Время заезда и выезда уточните у нас.</p>
+          <a class="btn btn-ghost" href="https://travel.yandex.ru/hotels/abkhazia/rai-v-shalashe/" target="_blank" rel="noopener" aria-label="Забронировать онлайн на Яндекс Путешествиях">Забронировать онлайн</a>
+          <!-- TODO: заменить span на ссылку на правила проживания -->
+          <p class="form-consent">Бронируя, вы соглашаетесь с правилами проживания: <span class="rules-placeholder" data-rules-link>ссылка на правила</span>.</p>
+          <p class="form-note">Кнопка «Отправить в WhatsApp» откроет чат с готовым сообщением. Это не автоматическая бронь: даты подтверждаем мы. Время заезда и выезда уточните у нас.</p>
           <p class="status" id="form-status" role="status" hidden></p>
         </div>
       </form>
