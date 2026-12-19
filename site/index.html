@@ -226,7 +226,7 @@ body.menu-open{overflow:hidden;}
 
 /* facts */
 .facts-band{background:var(--paper-deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:24px 0;}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;padding:24px 0;}
 .fact{display:flex;align-items:baseline;gap:8px;padding:0 28px;border-left:1px solid var(--line);}
 .fact:first-child{border-left:0;padding-left:0;}
 .fact:last-child{padding-right:0;}
@@ -426,6 +426,49 @@ textarea.input{min-height:104px;resize:vertical;}
 .foot-bottom{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:.8125rem;color:var(--mute);}
 
 /* responsive */
+/* reference-inspired enhancements: booking bar, gallery lightbox, FAQ */
+.fact-cta{border-left:1px solid var(--line);padding:0 0 0 28px;align-items:center;justify-content:flex-end;}
+.fact-cta .btn{white-space:nowrap;}
+.gallery-hint{grid-column:1 / -1;font-size:.8125rem;line-height:1.4;color:var(--mute);margin:0;}
+.gallery-frame{display:block;width:100%;margin:0;padding:0;border:0;text-align:left;color:inherit;background:var(--paper-deep);cursor:zoom-in;appearance:none;}
+.shot-open{display:block;width:100%;height:100%;margin:0;padding:0;border:0;background:none;cursor:zoom-in;appearance:none;}
+.gallery-frame:focus-visible,.shot-open:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
+.gallery-frame img,.shot-open img{transition:transform .35s var(--ease-out);}
+@media (hover:hover) and (pointer:fine){
+  .gallery-frame:hover img,.shot-open:hover img{transform:scale(1.03);}
+}
+
+/* photo lightbox */
+.lightbox{position:fixed;inset:0;z-index:300;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:rgba(11,25,28,.97);color:#F6F4EA;overflow:hidden;}
+.lightbox[open]{display:flex;flex-direction:column;}
+.lightbox::backdrop{background:rgba(11,25,28,.7);}
+.lightbox-close{position:absolute;top:18px;right:20px;z-index:2;width:44px;height:44px;border:1px solid rgba(246,244,234,.35);background:rgba(11,25,28,.35);color:#F6F4EA;cursor:pointer;}
+.lightbox-close span{position:absolute;left:11px;top:21px;width:22px;height:2px;background:currentColor;}
+.lightbox-close span:first-child{transform:rotate(45deg);}
+.lightbox-close span:last-child{transform:rotate(-45deg);}
+.lightbox-figure{flex:1 1 auto;min-height:0;margin:0;padding:56px 24px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;}
+.lightbox-img{display:block;max-width:100%;max-height:calc(100vh - 220px);max-height:calc(100svh - 220px);width:auto;height:auto;object-fit:contain;box-shadow:0 24px 80px rgba(0,0,0,.35);}
+.lightbox-caption{font-family:var(--serif);font-size:clamp(1.05rem,1.9vw,1.4rem);line-height:1.3;text-align:center;max-width:56ch;color:#F6F4EA;margin:0;}
+.lightbox-bar{display:flex;align-items:center;justify-content:center;gap:18px;padding:0 20px 20px;}
+.lightbox-nav{width:48px;height:48px;border:1px solid rgba(246,244,234,.35);background:transparent;color:#F6F4EA;font-family:var(--sans);font-size:1.25rem;line-height:1;cursor:pointer;}
+.lightbox-nav:hover{border-color:#F6F4EA;}
+.lightbox-count{font-size:.8125rem;line-height:1;letter-spacing:.02em;color:rgba(246,244,234,.75);min-width:64px;text-align:center;font-variant-numeric:tabular-nums;}
+.lightbox :where(button):focus-visible{outline:2px solid #F6F4EA;outline-offset:3px;}
+body.lightbox-open{overflow:hidden;}
+
+/* FAQ inside booking */
+.faq{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:56px;align-items:start;padding-top:48px;border-top:1px solid var(--line);}
+.faq-intro h3{font-size:clamp(1.8rem,2.6vw,2.2rem);line-height:1.12;margin:0 0 16px;}
+.faq-intro p{max-width:40ch;color:var(--ink-soft);}
+.faq-list{display:block;}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-item summary{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:20px 0;cursor:pointer;list-style:none;font-family:var(--serif);font-size:1.25rem;line-height:1.3;color:var(--ink);}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-item summary::after{content:"+";flex:none;font-family:var(--sans);font-size:1.4rem;line-height:1;color:var(--accent-dark);}
+.faq-item[open] summary::after{content:"−";}
+.faq-item summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
+.faq-item p{padding:0 0 20px;max-width:65ch;font-size:1rem;line-height:1.65;color:var(--ink-soft);}
+
 @media (max-width:1180px){
   .head-inner{gap:16px;}
   .brand-logo{height:60px;}
@@ -534,6 +577,25 @@ textarea.input{min-height:104px;resize:vertical;}
   .menu-nav a:hover{color:var(--ink);}
   .menu-foot a:hover{color:var(--ink);}
 }
+
+@media (max-width:1024px){
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .fact-cta{grid-column:1 / -1;border-left:0;border-top:1px solid var(--line);padding:16px 0 0;margin-top:12px;align-items:stretch;justify-content:flex-start;}
+  .fact-cta .btn{width:100%;}
+}
+@media (max-width:900px){
+  .faq{grid-template-columns:1fr;gap:24px;padding-top:36px;}
+  .faq-item summary{font-size:1.15rem;padding:16px 0;}
+}
+@media (max-width:680px){
+  .facts{grid-template-columns:1fr 1fr;}
+  .fact-cta{grid-column:1 / -1;border-left:0;border-top:1px solid var(--line);padding:16px 0 0;margin-top:6px;align-items:stretch;justify-content:flex-start;}
+  .fact-cta .btn{width:100%;}
+  .lightbox-figure{padding:56px 16px 8px;}
+  .lightbox-img{max-height:calc(100vh - 230px);max-height:calc(100svh - 230px);}
+  .lightbox-nav{width:46px;height:46px;}
+  .lightbox-close{top:12px;right:12px;}
+}
 </style>
 </head>
 <body>
@@ -596,6 +658,21 @@ textarea.input{min-height:104px;resize:vertical;}
   </div>
 </dialog>
 
+<dialog class="lightbox" id="photo-lightbox" aria-label="Просмотр фотографий">
+  <button class="lightbox-close" type="button" aria-label="Закрыть просмотр">
+    <span></span><span></span>
+  </button>
+  <figure class="lightbox-figure">
+    <img class="lightbox-img" id="lightbox-img" src="assets/img/aframes-day.jpg" alt="">
+    <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+  </figure>
+  <div class="lightbox-bar">
+    <button class="lightbox-nav" type="button" data-lightbox-prev aria-label="Предыдущее фото">←</button>
+    <span class="lightbox-count" id="lightbox-count" aria-live="polite"></span>
+    <button class="lightbox-nav" type="button" data-lightbox-next aria-label="Следующее фото">→</button>
+  </div>
+</dialog>
+
 <main id="main" tabindex="-1">
 
 <section class="about" id="about" data-section aria-labelledby="hero-title">
@@ -622,6 +699,9 @@ textarea.input{min-height:104px;resize:vertical;}
           <span class="fact-label">на Яндекс Картах</span>
         </a>
       </div>
+      <div class="fact fact-cta">
+        <a class="btn btn-primary" href="https://travel.yandex.ru/hotels/abkhazia/rai-v-shalashe/" target="_blank" rel="noopener" aria-label="Забронировать онлайн на Яндекс Путешествиях">Забронировать онлайн</a>
+      </div>
     </div>
   </div>
 
@@ -644,30 +724,32 @@ textarea.input{min-height:104px;resize:vertical;}
 
     <div class="houses-gallery">
       <figure class="gallery-item g-exterior">
-        <div class="gallery-frame"><img src="assets/img/aframes-day.jpg" width="853" height="1137" loading="lazy" decoding="async" alt="Ряд домиков-шалашей с серыми крышами и панорамными окнами на зелёной траве"></div>
+        <button class="gallery-frame" type="button" data-lightbox data-gallery="houses" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Снаружи: ряд домиков"><img src="assets/img/aframes-day.jpg" width="853" height="1137" loading="lazy" decoding="async" alt="Ряд домиков-шалашей с серыми крышами и панорамными окнами на зелёной траве"></button>
         <figcaption>Снаружи: ряд домиков</figcaption>
       </figure>
       <figure class="gallery-item g-interior">
-        <div class="gallery-frame"><img src="assets/img/interior.jpg" width="853" height="1137" loading="lazy" decoding="async" alt="Внутри домика: деревянные стены, лестница на второй уровень и треугольное окно под крышей"></div>
+        <button class="gallery-frame" type="button" data-lightbox data-gallery="houses" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Второй уровень и лестница"><img src="assets/img/interior.jpg" width="853" height="1137" loading="lazy" decoding="async" alt="Внутри домика: деревянные стены, лестница на второй уровень и треугольное окно под крышей"></button>
         <figcaption>Второй уровень и лестница</figcaption>
       </figure>
       <figure class="gallery-item g-small">
-        <div class="gallery-frame"><img src="assets/img/bedroom.jpg" width="800" height="1066" loading="lazy" decoding="async" alt="Спальная зона: двуспальная кровать, деревянные стены и тёплый свет"></div>
+        <button class="gallery-frame" type="button" data-lightbox data-gallery="houses" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Спальная зона"><img src="assets/img/bedroom.jpg" width="800" height="1066" loading="lazy" decoding="async" alt="Спальная зона: двуспальная кровать, деревянные стены и тёплый свет"></button>
         <figcaption>Спальная зона</figcaption>
       </figure>
       <figure class="gallery-item g-small">
-        <div class="gallery-frame"><img src="assets/img/stairs.jpg" width="682" height="909" loading="lazy" decoding="async" alt="Деревянная лестница на второй уровень домика"></div>
+        <button class="gallery-frame" type="button" data-lightbox data-gallery="houses" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Лестница наверх"><img src="assets/img/stairs.jpg" width="682" height="909" loading="lazy" decoding="async" alt="Деревянная лестница на второй уровень домика"></button>
         <figcaption>Лестница наверх</figcaption>
       </figure>
       <figure class="gallery-item g-small">
-        <div class="gallery-frame"><img src="assets/img/shower.jpg" width="608" height="810" loading="lazy" decoding="async" alt="Душевая в домике: деревянные стены, стеклянная перегородка и душ"></div>
+        <button class="gallery-frame" type="button" data-lightbox data-gallery="houses" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Большая душевая"><img src="assets/img/shower.jpg" width="608" height="810" loading="lazy" decoding="async" alt="Душевая в домике: деревянные стены, стеклянная перегородка и душ"></button>
         <figcaption>Большая душевая</figcaption>
       </figure>
       <figure class="gallery-item g-small g-kettle">
-        <div class="gallery-frame"><img src="assets/img/kettle.jpg" width="682" height="909" loading="lazy" decoding="async" alt="Деталь домика: чайник, зеркало и деревянная отделка"></div>
+        <button class="gallery-frame" type="button" data-lightbox data-gallery="houses" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Детали: чайник и зеркало"><img src="assets/img/kettle.jpg" width="682" height="909" loading="lazy" decoding="async" alt="Деталь домика: чайник, зеркало и деревянная отделка"></button>
         <figcaption>Детали: чайник и зеркало</figcaption>
       </figure>
     </div>
+
+    <p class="gallery-hint">Нажмите на любое фото, чтобы открыть его крупнее.</p>
 
     <div class="houses-info">
       <div class="houses-copy">
@@ -892,15 +974,15 @@ textarea.input{min-height:104px;resize:vertical;}
 
     <div class="photo-strip">
       <figure class="shot">
-        <img src="assets/img/sunset-path.jpg" width="800" height="1066" loading="lazy" decoding="async" alt="Закат над дорожкой между домиками, свет сквозь деревья">
+        <button class="shot-open" type="button" data-lightbox data-gallery="reviews" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Закат над дорожкой между домиками, свет сквозь деревья"><img src="assets/img/sunset-path.jpg" width="800" height="1066" loading="lazy" decoding="async" alt="Закат над дорожкой между домиками, свет сквозь деревья"></button>
       </figure>
       <figure class="shot">
-        <img src="assets/img/night-frame.jpg" width="424" height="554" loading="lazy" decoding="async" alt="Домик-шалаш вечером: тёплый свет внутри и открытая дверь">
+        <button class="shot-open" type="button" data-lightbox data-gallery="reviews" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Домик-шалаш вечером: тёплый свет внутри и открытая дверь"><img src="assets/img/night-frame.jpg" width="424" height="554" loading="lazy" decoding="async" alt="Домик-шалаш вечером: тёплый свет внутри и открытая дверь"></button>
       </figure>
       <figure class="shot">
-        <img src="assets/img/towels.jpg" width="700" height="933" loading="lazy" decoding="async" alt="Светлые полотенца на деревянной вешалке в домике">
+        <button class="shot-open" type="button" data-lightbox data-gallery="reviews" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Светлые полотенца на деревянной вешалке в домике"><img src="assets/img/towels.jpg" width="700" height="933" loading="lazy" decoding="async" alt="Светлые полотенца на деревянной вешалке в домике"></button>
       </figure>
-      <p class="strip-caption">Фотографии гостей и базы с Яндекс Карт.</p>
+      <p class="strip-caption">Фотографии гостей и базы с Яндекс Карт. Нажмите на фото, чтобы открыть его крупнее.</p>
     </div>
 
     <div class="reviews-foot">
@@ -981,6 +1063,35 @@ textarea.input{min-height:104px;resize:vertical;}
         <p class="contact-address">Гудаутский район, село Лыхны, Абазинская улица, 21.<br><span class="coord">43.094188, 40.598171</span></p>
         <p class="contact-prices">Стоимость зависит от домика и дат. Мы назовём её при подтверждении.</p>
       </aside>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <div class="faq-intro">
+          <h3 id="faq-title">Частые вопросы</h3>
+          <p>Коротко о том, что чаще всего спрашивают перед поездкой. Если не нашли ответ, напишите нам в <a class="text-link" href="https://wa.me/79409539439" target="_blank" rel="noopener">WhatsApp</a>.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Как забронировать домик?</summary>
+            <p>Онлайн на Яндекс Путешествиях или через форму на сайте. После заявки мы подтвердим даты, домик и стоимость в WhatsApp или по телефону.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Сколько идти до моря?</summary>
+            <p>306 метров, около трёх минут пешком. Берег галечный: сначала десять метров гальки, дальше песок, вход в воду пологий. На пляже есть прокат шезлонгов и зонтиков, а также водные развлечения.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Что есть в домике?</summary>
+            <p>Две спальные зоны, большая душевая, смарт-ТВ, Wi-Fi, сплит-система, холодильник с морозильником, чайник, посуда, стол и стулья для 4 гостей, полотенца, фен, шампунь и кондиционер.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли готовить самим?</summary>
+            <p>Да. На территории есть летняя кухня с посудой и мангал. Питание не включено, рядом кафе и магазины, а на территории работает бар «Креветка».</p>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли с питомцем и где оставить машину?</summary>
+            <p>Да, с питомцем можно. На территории есть парковка, трансфер уточните у нас. До рынка и центра Гудауты 5-7 минут на машине, от берега каждый час ходит автобус, рядом есть экскурсии и такси.</p>
+          </details>
+        </div>
+      </section>
     </div>
   </div>
 </section>
@@ -1132,6 +1243,83 @@ textarea.input{min-height:104px;resize:vertical;}
       if(event.key !== "Escape"){ return; }
       if(menu.open && typeof menu.showModal === "function"){ return; }
       if(menu.hasAttribute("open")){ closeMenu(true); }
+    });
+  }
+
+  /* photo lightbox */
+  var lightbox = document.getElementById("photo-lightbox");
+  if(lightbox){
+    var lbImg = document.getElementById("lightbox-img");
+    var lbCaption = document.getElementById("lightbox-caption");
+    var lbCount = document.getElementById("lightbox-count");
+    var lbClose = lightbox.querySelector(".lightbox-close");
+    var lbPrev = lightbox.querySelector("[data-lightbox-prev]");
+    var lbNext = lightbox.querySelector("[data-lightbox-next]");
+    var lbItems = [];
+    var lbIndex = 0;
+    var lbTrigger = null;
+
+    function lbGroup(button){
+      var group = button.getAttribute("data-gallery") || "photos";
+      return Array.prototype.slice.call(document.querySelectorAll('[data-lightbox][data-gallery="' + group + '"]'));
+    }
+    function lbCaptionFor(button){
+      var img = button.querySelector("img");
+      var fig = button.closest("figure");
+      var cap = fig ? fig.querySelector("figcaption") : null;
+      if(cap && cap.textContent.trim()){ return cap.textContent.trim(); }
+      return img && img.alt ? img.alt : "";
+    }
+    function lbShow(index){
+      if(!lbItems.length){ return; }
+      lbIndex = (index + lbItems.length) % lbItems.length;
+      var button = lbItems[lbIndex];
+      var img = button.querySelector("img");
+      if(!img){ return; }
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || "";
+      var text = lbCaptionFor(button);
+      lbCaption.textContent = text;
+      lbCaption.hidden = !text;
+      lbCount.textContent = (lbIndex + 1) + " из " + lbItems.length;
+    }
+    function lbCleanup(){
+      document.body.classList.remove("lightbox-open");
+      if(lbTrigger && document.contains(lbTrigger)){ lbTrigger.focus(); }
+    }
+    function lbOpen(button){
+      lbTrigger = button;
+      lbItems = lbGroup(button);
+      var index = lbItems.indexOf(button);
+      lbShow(index < 0 ? 0 : index);
+      if(typeof lightbox.showModal === "function"){ lightbox.showModal(); }
+      else { lightbox.setAttribute("open", ""); }
+      document.body.classList.add("lightbox-open");
+      if(lbClose){ lbClose.focus(); }
+    }
+    function lbCloseFn(){
+      if(lightbox.open && typeof lightbox.close === "function"){
+        lightbox.close();
+      } else if(lightbox.hasAttribute("open")){
+        lightbox.removeAttribute("open");
+        lbCleanup();
+      }
+    }
+    lightbox.addEventListener("close", lbCleanup);
+    if(lbClose){ lbClose.addEventListener("click", lbCloseFn); }
+    if(lbPrev){ lbPrev.addEventListener("click", function(){ lbShow(lbIndex - 1); }); }
+    if(lbNext){ lbNext.addEventListener("click", function(){ lbShow(lbIndex + 1); }); }
+    document.querySelectorAll("[data-lightbox]").forEach(function(button){
+      button.addEventListener("click", function(){ lbOpen(button); });
+    });
+    lightbox.addEventListener("click", function(event){
+      if(event.target === lightbox || (event.target.classList && event.target.classList.contains("lightbox-figure"))){ lbCloseFn(); }
+    });
+    document.addEventListener("keydown", function(event){
+      if(!lightbox.hasAttribute("open") && !lightbox.open){ return; }
+      if(event.key === "ArrowLeft"){ event.preventDefault(); lbShow(lbIndex - 1); }
+      else if(event.key === "ArrowRight"){ event.preventDefault(); lbShow(lbIndex + 1); }
+      else if(event.key === "Escape" && typeof lightbox.showModal !== "function"){ event.preventDefault(); lbCloseFn(); }
     });
   }
 
