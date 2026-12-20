@@ -425,6 +425,35 @@ textarea.input{min-height:104px;resize:vertical;}
 .foot-col a:hover{color:var(--accent-dark);text-decoration:underline;}
 .foot-bottom{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:.8125rem;color:var(--mute);}
 
+/* attractions */
+.attractions{background:var(--paper);}
+.attractions-groups{border-top:1px solid var(--line);}
+.attractions-group{padding:36px 0 42px;border-bottom:1px solid var(--line);}
+.attractions-group-head{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:6px 18px;margin-bottom:22px;}
+.attractions-group-head h3{grid-column:1;font-size:clamp(1.75rem,2.8vw,2.15rem);line-height:1.12;margin:0;}
+.attractions-group-time{grid-column:2;font-size:.8125rem;line-height:1.45;font-weight:600;color:var(--accent-dark);margin:0;}
+.attractions-group-lead{grid-column:1 / -1;font-size:.9375rem;line-height:1.55;color:var(--ink-soft);max-width:68ch;margin:2px 0 0;}
+.attractions-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;align-items:stretch;}
+.attraction-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:0;}
+.attraction-photo{display:block;position:relative;width:100%;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:var(--paper-deep);text-align:left;cursor:zoom-in;appearance:none;}
+.attraction-photo img{display:block;width:100%;aspect-ratio:16 / 10;object-fit:cover;transition:transform .55s var(--ease-out);}
+@media (hover:hover) and (pointer:fine){
+  .attraction-photo:hover img{transform:scale(1.035);}
+}
+.attraction-photo:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
+.attraction-card-body{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px;}
+.attraction-card h4{font-family:var(--serif);font-size:clamp(1.35rem,2vw,1.6rem);line-height:1.2;margin:0 0 8px;color:var(--ink);}
+.attraction-meta{font-size:.8125rem;line-height:1.45;color:var(--accent-dark);margin:0 0 12px;font-variant-numeric:tabular-nums;}
+.attraction-text{flex:1 1 auto;font-size:.95rem;line-height:1.6;color:var(--ink-soft);margin:0 0 20px;max-width:62ch;}
+.attraction-card-foot{display:flex;align-items:baseline;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;margin-top:auto;}
+.attraction-map{display:inline-flex;align-items:baseline;gap:5px;font-size:.8125rem;font-weight:600;line-height:1.4;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px;}
+.attraction-map:hover{color:var(--accent-dark);border-color:var(--accent-dark);}
+.attraction-map:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
+.attraction-credit{max-width:64%;margin-left:auto;font-size:.6875rem;line-height:1.4;color:var(--mute);text-align:right;text-decoration:none;overflow-wrap:anywhere;}
+.attraction-credit:hover{color:var(--ink);text-decoration:underline;}
+.attraction-credit:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+.attractions-note{margin-top:24px;max-width:84ch;}
+
 /* responsive */
 /* reference-inspired enhancements: booking bar, gallery lightbox, FAQ */
 .fact-cta{border-left:1px solid var(--line);padding:0 0 0 28px;align-items:center;justify-content:flex-end;}
@@ -596,6 +625,19 @@ body.lightbox-open{overflow:hidden;}
   .lightbox-nav{width:46px;height:46px;}
   .lightbox-close{top:12px;right:12px;}
 }
+@media (max-width:900px){
+  .attractions-group{padding:28px 0 34px;}
+  .attractions-list{gap:22px 18px;}
+  .attraction-card-body{padding:20px 20px 22px;}
+}
+@media (max-width:680px){
+  .attractions-group{padding:24px 0 30px;}
+  .attractions-group-head{grid-template-columns:1fr;gap:5px;margin-bottom:18px;}
+  .attractions-group-head h3{font-size:1.7rem;}
+  .attractions-group-time{grid-column:1;font-size:.75rem;}
+  .attractions-list{grid-template-columns:1fr;gap:20px;}
+  .attraction-credit{max-width:100%;margin-left:0;text-align:left;}
+}
 </style>
 </head>
 <body>
@@ -613,6 +655,7 @@ body.lightbox-open{overflow:hidden;}
       <a href="#houses" data-nav>Домики</a>
       <a href="#territory" data-nav>Двор</a>
       <a href="#location" data-nav>Расположение</a>
+      <a href="#attractions" data-nav>Достопримечательности</a>
       <a href="#bar" data-nav>Бар</a>
       <a href="#reviews" data-nav>Впечатления</a>
       <a href="#booking" data-nav>Бронирование</a>
@@ -645,6 +688,7 @@ body.lightbox-open{overflow:hidden;}
       <a href="#houses" data-nav>Домики</a>
       <a href="#territory" data-nav>Двор</a>
       <a href="#location" data-nav>Расположение</a>
+      <a href="#attractions" data-nav>Достопримечательности</a>
       <a href="#bar" data-nav>Бар</a>
       <a href="#reviews" data-nav>Впечатления</a>
       <a href="#booking" data-nav>Бронирование</a>
@@ -874,6 +918,166 @@ body.lightbox-open{overflow:hidden;}
   </div>
 </section>
 
+<section class="section attractions" id="attractions" data-section aria-labelledby="attractions-title">
+  <div class="shell">
+    <div class="section-head">
+      <h2 id="attractions-title">Что посмотреть в Гудауте и окрестностях</h2>
+      <p class="section-lead">От храмов X века и тихих улиц Гудауты до Нового Афона, Пицунды и горного озера Рица. Собрали места, которые стоит увидеть в первую очередь, и разбили их по времени, чтобы было проще выбрать.</p>
+    </div>
+
+    <div class="attractions-groups">
+      <section class="attractions-group" aria-labelledby="attr-near-title">
+        <div class="attractions-group-head">
+          <h3 id="attr-near-title">Рядом</h3>
+          <p class="attractions-group-time">5-20 минут на машине</p>
+          <p class="attractions-group-lead">В Лыхны и вокруг Гудауты: храмы, старый город и места для спокойного дня.</p>
+        </div>
+        <div class="attractions-list">
+          <article class="attraction-card">
+            <button class="attraction-photo" type="button" data-lightbox data-gallery="attractions" data-caption="Лыхненский храм и Лыхнашта" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Лыхненский храм и Лыхнашта"><img src="assets/img/attractions/lykhny-church.jpg" width="792" height="435" loading="lazy" decoding="async" alt="Лыхненский храм Успения Пресвятой Богородицы с колокольней на фоне заснеженных гор"></button>
+            <div class="attraction-card-body">
+              <h4>Лыхненский храм и Лыхнашта</h4>
+              <p class="attraction-meta">8 км, 10-15 минут</p>
+              <p class="attraction-text">Успенский храм X века с фрагментами древних фресок и руины дворца князей Чачба-Шервашидзе. Рядом историческая поляна Лыхнашта, место народных собраний и праздника урожая.</p>
+              <div class="attraction-card-foot">
+                <a class="attraction-map" href="https://yandex.ru/maps/?text=%D0%9B%D1%8B%D1%85%D0%BD%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D1%85%D1%80%D0%B0%D0%BC%20%D0%A3%D1%81%D0%BF%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%9F%D1%80%D0%B5%D1%81%D0%B2%D1%8F%D1%82%D0%BE%D0%B9%20%D0%91%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%86%D1%8B%20%D0%9B%D1%8B%D1%85%D0%BD%D1%8B" target="_blank" rel="noopener" aria-label="Лыхненский храм и Лыхнашта на Яндекс Картах">На карте <span aria-hidden="true">↗</span></a>
+                <a class="attraction-credit" href="https://trekking.ru/abkhazia/sights/churches/lyxnenskij-xram-uspeniya-presvyatoj-bogorodicy.html" target="_blank" rel="noopener">Фото: trekking.ru</a>
+              </div>
+            </div>
+          </article>
+          <article class="attraction-card">
+            <button class="attraction-photo" type="button" data-lightbox data-gallery="attractions" data-caption="Гудаута: набережная и старый центр" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Гудаута: набережная и старый центр"><img src="assets/img/attractions/gudauta-coast.jpg" width="1400" height="788" loading="lazy" decoding="async" alt="Панорама Гудауты с высоты: бирюзовое море, галечный пляж, зелёный город и горы вдали"></button>
+            <div class="attraction-card-body">
+              <h4>Гудаута: набережная и старый центр</h4>
+              <p class="attraction-meta">3 км, 5 минут</p>
+              <p class="attraction-text">Город в пяти минутах от базы: набережная, исторический центр с башней часов, музей Отечественной войны народа Абхазии и старый железнодорожный вокзал.</p>
+              <div class="attraction-card-foot">
+                <a class="attraction-map" href="https://yandex.ru/maps/?text=%D0%93%D1%83%D0%B4%D0%B0%D1%83%D1%82%D0%B0%20%D0%BD%D0%B0%D0%B1%D0%B5%D1%80%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F" target="_blank" rel="noopener" aria-label="Гудаута: набережная и старый центр на Яндекс Картах">На карте <span aria-hidden="true">↗</span></a>
+                <a class="attraction-credit" href="https://abhaztravel.ru/blog/gudauta-abhaziya" target="_blank" rel="noopener">Фото: abhaztravel.ru</a>
+              </div>
+            </div>
+          </article>
+          <article class="attraction-card">
+            <button class="attraction-photo" type="button" data-lightbox data-gallery="attractions" data-caption="Этнопарк «Апсны»" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Этнопарк «Апсны»"><img src="assets/img/attractions/apsny-ethno-park.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="Круглый деревянный дом с остроконечной крышей в этнопарке «Апсны» на фоне гор и голубого неба"></button>
+            <div class="attraction-card-body">
+              <h4>Этнопарк «Апсны»</h4>
+              <p class="attraction-meta">12 км, 15-20 минут</p>
+              <p class="attraction-text">Музей абхазского быта под открытым небом: традиционный дом, апацха, кузница и гончарная мастерская. Здесь можно попробовать стрельбу из лука и верховую езду.</p>
+              <div class="attraction-card-foot">
+                <a class="attraction-map" href="https://yandex.ru/maps/?text=%D0%AD%D1%82%D0%BD%D0%BE%D0%BF%D0%B0%D1%80%D0%BA%20%D0%90%D0%BF%D1%81%D0%BD%D1%8B%20%D0%9C%D0%B3%D1%83%D0%B4%D0%B7%D1%8B%D1%80%D1%85%D1%83%D0%B0" target="_blank" rel="noopener" aria-label="Этнопарк «Апсны» на Яндекс Картах">На карте <span aria-hidden="true">↗</span></a>
+                <a class="attraction-credit" href="https://www.euromag.ru/specprojects/abkhazia/chem-zanjatsja-v-apsny-parke/" target="_blank" rel="noopener">Фото: euromag.ru</a>
+              </div>
+            </div>
+          </article>
+          <article class="attraction-card">
+            <button class="attraction-photo" type="button" data-lightbox data-gallery="attractions" data-caption="Приморское: сероводородный источник" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Приморское: сероводородный источник"><img src="assets/img/attractions/primorskoye-spring.jpg" width="1024" height="645" loading="lazy" decoding="async" alt="Бассейн с термальной водой у каменной стены сероводородного источника в Приморском"></button>
+            <div class="attraction-card-body">
+              <h4>Приморское: сероводородный источник</h4>
+              <p class="attraction-meta">10 км, 12-15 минут</p>
+              <p class="attraction-text">Водолечебница с бассейнами термальной воды, душами, кафе, массажем и грязевыми ваннами. Спокойный вариант для дня без долгих поездок.</p>
+              <div class="attraction-card-foot">
+                <a class="attraction-map" href="https://yandex.ru/maps/?text=%D0%9F%D1%80%D0%B8%D0%BC%D0%BE%D1%80%D1%81%D0%BA%D0%BE%D0%B5%20%D1%81%D0%B5%D1%80%D0%BE%D0%B2%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%B8%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%20%D0%93%D1%83%D0%B4%D0%B0%D1%83%D1%82%D0%B0" target="_blank" rel="noopener" aria-label="Приморское: сероводородный источник на Яндекс Картах">На карте <span aria-hidden="true">↗</span></a>
+                <a class="attraction-credit" href="https://irecommend.ru/content/sovmestit-priyatnoe-s-poleznym" target="_blank" rel="noopener">Фото: irecommend.ru</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="attractions-group" aria-labelledby="attr-half-title">
+        <div class="attractions-group-head">
+          <h3 id="attr-half-title">На полдня</h3>
+          <p class="attractions-group-time">20-60 минут в одну сторону</p>
+          <p class="attractions-group-lead">Новый Афон, Пицунда, Гагра и ущелье Аапсты: хватит нескольких часов или половины дня.</p>
+        </div>
+        <div class="attractions-list">
+          <article class="attraction-card">
+            <button class="attraction-photo" type="button" data-lightbox data-gallery="attractions" data-caption="Новый Афон" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Новый Афон"><img src="assets/img/attractions/new-athos-monastery.jpg" width="1400" height="1050" loading="lazy" decoding="async" alt="Новоафонский монастырь с золотыми куполами и колокольней в вечернем свете"></button>
+            <div class="attraction-card-body">
+              <h4>Новый Афон</h4>
+              <p class="attraction-meta">20 км, 25-30 минут</p>
+              <p class="attraction-text">Новоафонский монастырь конца XIX века, пещера с подземным поездом (внутри круглый год около +11 °C) и Анакопийская крепость V-VII веков. Рядом водопад Псырцха и храм Симона Кананита.</p>
+              <div class="attraction-card-foot">
+                <a class="attraction-map" href="https://yandex.ru/maps/?text=%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%90%D1%84%D0%BE%D0%BD%20%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%8C%20%D0%BF%D0%B5%D1%89%D0%B5%D1%80%D0%B0" target="_blank" rel="noopener" aria-label="Новый Афон на Яндекс Картах">На карте <span aria-hidden="true">↗</span></a>
+                <a class="attraction-credit" href="https://commons.wikimedia.org/wiki/File:New_Athos_Monastery_in_New_Athos.jpg" target="_blank" rel="noopener">Фото: Rod vlad, Wikimedia Commons, CC BY-SA 4.0</a>
+              </div>
+            </div>
+          </article>
+          <article class="attraction-card">
+            <button class="attraction-photo" type="button" data-lightbox data-gallery="attractions" data-caption="Пицунда" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Пицунда"><img src="assets/img/attractions/pitsunda-pines.jpg" width="1248" height="871" loading="lazy" decoding="async" alt="Высокие реликтовые сосны в Пицунде, деревянные столы и море вдалеке"></button>
+            <div class="attraction-card-body">
+              <h4>Пицунда</h4>
+              <p class="attraction-meta">45 км, 50-60 минут</p>
+              <p class="attraction-text">Собор Андрея Первозванного X века, где летом проходят органные концерты, реликтовая сосновая роща и пляжи. По пути руины древнего Питиунта.</p>
+              <div class="attraction-card-foot">
+                <a class="attraction-map" href="https://yandex.ru/maps/?text=%D0%9F%D0%B8%D1%86%D1%83%D0%BD%D0%B4%D0%B0%20%D1%81%D0%BE%D0%B1%D0%BE%D1%80%20%D1%81%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%80%D0%BE%D1%89%D0%B0" target="_blank" rel="noopener" aria-label="Пицунда на Яндекс Картах">На карте <span aria-hidden="true">↗</span></a>
+                <a class="attraction-credit" href="https://must-see.top/dostoprimechatelnosti-pitsundy/" target="_blank" rel="noopener">Фото: must-see.top</a>
+              </div>
+            </div>
+          </article>
+          <article class="attraction-card">
+            <button class="attraction-photo" type="button" data-lightbox data-gallery="attractions" data-caption="Гагра" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Гагра"><img src="assets/img/attractions/gagra-colonnade.jpg" width="1024" height="683" loading="lazy" decoding="async" alt="Гагрская колоннада на закате: белые арки, пальмы и фонтан в тёплом свете"></button>
+            <div class="attraction-card-body">
+              <h4>Гагра</h4>
+              <p class="attraction-meta">42 км, 45-55 минут</p>
+              <p class="attraction-text">Гагрская колоннада 1956 года, Приморский парк, древняя крепость Абаата и замок принца Ольденбургского (сейчас только внешний осмотр). Отдельного визита стоит исторический ресторан «Гагрипш» 1902 года.</p>
+              <div class="attraction-card-foot">
+                <a class="attraction-map" href="https://yandex.ru/maps/?text=%D0%93%D0%B0%D0%B3%D1%80%D0%B0%20%D0%BA%D0%BE%D0%BB%D0%BE%D0%BD%D0%BD%D0%B0%D0%B4%D0%B0" target="_blank" rel="noopener" aria-label="Гагра на Яндекс Картах">На карте <span aria-hidden="true">↗</span></a>
+                <a class="attraction-credit" href="https://bytur.by/blogs/dostoprimechatelnosti-abkhazii/" target="_blank" rel="noopener">Фото: bytur.by</a>
+              </div>
+            </div>
+          </article>
+          <article class="attraction-card">
+            <button class="attraction-photo" type="button" data-lightbox data-gallery="attractions" data-caption="Аацынское ущелье" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Аацынское ущелье"><img src="assets/img/attractions/aatsy-canyon.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="Каньон реки Аапста: слоистые скалы, замшелые камни и бирюзовая вода"></button>
+            <div class="attraction-card-body">
+              <h4>Аацынское ущелье</h4>
+              <p class="attraction-meta">16 км до села, 25-30 минут и пешая прогулка</p>
+              <p class="attraction-text">Узкое ущелье реки Аапста с семиметровым водопадом и чашей глубиной около пяти метров. К водопадам ведёт горная тропа примерно в три километра; дорога к селу неасфальтированная, удобнее с экскурсией или внедорожником.</p>
+              <div class="attraction-card-foot">
+                <a class="attraction-map" href="https://yandex.ru/maps/?text=%D0%90%D0%B0%D1%86%D1%8B%D0%BD%D1%81%D0%BA%D0%BE%D0%B5%20%D1%83%D1%89%D0%B5%D0%BB%D1%8C%D0%B5%20%D0%90%D0%B1%D1%85%D0%B0%D0%B7%D0%B8%D1%8F" target="_blank" rel="noopener" aria-label="Аацынское ущелье на Яндекс Картах">На карте <span aria-hidden="true">↗</span></a>
+                <a class="attraction-credit" href="https://guruturizma.ru/chto-posmotret-v-abxazii-na-mashine/" target="_blank" rel="noopener">Фото: guruturizma.ru</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="attractions-group" aria-labelledby="attr-day-title">
+        <div class="attractions-group-head">
+          <h3 id="attr-day-title">На целый день</h3>
+          <p class="attractions-group-time">от 45 минут до 2 часов в одну сторону</p>
+          <p class="attractions-group-lead">Куда стоит выехать с утра: горное озеро и столица Абхазии.</p>
+        </div>
+        <div class="attractions-list">
+          <article class="attraction-card">
+            <button class="attraction-photo" type="button" data-lightbox data-gallery="attractions" data-caption="Озеро Рица и Рицинский парк" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Озеро Рица и Рицинский парк"><img src="assets/img/attractions/lake-ritsa.jpg" width="1400" height="1050" loading="lazy" decoding="async" alt="Озеро Рица: синяя вода, лесистые склоны, горы и облака"></button>
+            <div class="attraction-card-body">
+              <h4>Озеро Рица и Рицинский парк</h4>
+              <p class="attraction-meta">70 км, 1,5-2 часа</p>
+              <p class="attraction-text">Горное озеро на высоте около 950 метров в Рицинском реликтовом национальном парке. По дороге Голубое озеро, Юпшарский каньон и Гегский водопад; на осмотр лучше закладывать целый день.</p>
+              <div class="attraction-card-foot">
+                <a class="attraction-map" href="https://yandex.ru/maps/?text=%D0%9E%D0%B7%D0%B5%D1%80%D0%BE%20%D0%A0%D0%B8%D1%86%D0%B0%20%D0%90%D0%B1%D1%85%D0%B0%D0%B7%D0%B8%D1%8F" target="_blank" rel="noopener" aria-label="Озеро Рица и Рицинский парк на Яндекс Картах">На карте <span aria-hidden="true">↗</span></a>
+                <a class="attraction-credit" href="https://commons.wikimedia.org/wiki/File:Lake_Ritsa_panorama_(part_1).jpg" target="_blank" rel="noopener">Фото: Artem Topchiy, Wikimedia Commons, CC BY-SA 3.0</a>
+              </div>
+            </div>
+          </article>
+          <article class="attraction-card">
+            <button class="attraction-photo" type="button" data-lightbox data-gallery="attractions" data-caption="Сухум" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Сухум"><img src="assets/img/attractions/sukhum-embankment.jpg" width="1400" height="930" loading="lazy" decoding="async" alt="Набережная Махаджиров в Сухуме на закате: пальмы, цветущие кусты, люди и море"></button>
+            <div class="attraction-card-body">
+              <h4>Сухум</h4>
+              <p class="attraction-meta">46 км, 45-60 минут</p>
+              <p class="attraction-text">Столица Абхазии: набережная Махаджиров, Ботанический сад, обезьяний питомник и исторический центр. Удобно совместить с прогулкой по рынку и кафе.</p>
+              <div class="attraction-card-foot">
+                <a class="attraction-map" href="https://yandex.ru/maps/?text=%D0%A1%D1%83%D1%85%D1%83%D0%BC%20%D0%B4%D0%BE%D1%81%D1%82%D0%BE%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%87%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8" target="_blank" rel="noopener" aria-label="Сухум на Яндекс Картах">На карте <span aria-hidden="true">↗</span></a>
+                <a class="attraction-credit" href="https://must-see.top/dostoprimechatelnosti-suhuma/" target="_blank" rel="noopener">Фото: must-see.top</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <p class="note attractions-note">Расстояния и время указаны ориентировочно, на машине от базы. Время в пути зависит от дороги, сезона и остановок. Фотографии взяты из открытых интернет-источников, ссылки на них есть под каждой карточкой. В действующих храмах и монастырях женщинам нужен платок, мужчинам не стоит входить в шортах; в пещере круглый год около +11 °C, возьмите тёплую одежду.</p>
+  </div>
+</section>
 <section class="section section-tint" id="bar" data-section aria-labelledby="bar-title">
   <div class="shell">
     <div class="section-head">
@@ -1120,6 +1324,7 @@ body.lightbox-open{overflow:hidden;}
       <div class="foot-col">
         <h3>Данные</h3>
         <p>Фотографии, карта и рейтинг: Яндекс Карты.</p>
+        <p>Достопримечательности: Sputnik Абхазия, Путевка.ком, Wikimedia Commons и открытые источники.</p>
         <p>Сайт-визитка базы, не является публичной офертой.</p>
       </div>
     </div>
@@ -1264,6 +1469,8 @@ body.lightbox-open{overflow:hidden;}
       return Array.prototype.slice.call(document.querySelectorAll('[data-lightbox][data-gallery="' + group + '"]'));
     }
     function lbCaptionFor(button){
+      var caption = button.getAttribute("data-caption");
+      if(caption && caption.trim()){ return caption.trim(); }
       var img = button.querySelector("img");
       var fig = button.closest("figure");
       var cap = fig ? fig.querySelector("figcaption") : null;
