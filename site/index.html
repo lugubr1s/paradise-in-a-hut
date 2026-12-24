@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Рай в Шалаше, домики у моря в Лыхны</title>
 <meta name="description" content="Шесть деревянных домиков-шалашей в трёх минутах от моря. Лыхны, Гудаутский район. Общая кухня, мангальная зона, бар «Креветка» с раками и креветками. Бронь по телефону и в WhatsApp.">
-<meta name="theme-color" content="#EDEFE6">
+<meta name="theme-color" content="#F7F0E4">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Рай в Шалаше, домики у моря в Лыхны">
@@ -57,19 +57,26 @@
 }
 
 :root{
-  --paper:#EDEFE6;
-  --paper-deep:#E3E8DC;
-  --surface:#F3F3E9;
-  --ink:#1E3037;
-  --ink-soft:#465A56;
-  --mute:#56685F;
-  --line:#C4CCBF;
+  --paper:#F7F0E4;
+  --paper-deep:#EFE4D1;
+  --surface:#FFFBF4;
+  --ink:#163C3B;
+  --ink-soft:#3F5A53;
+  --mute:#54665E;
+  --line:#D8CBB7;
   --accent:#B5462E;
   --accent-dark:#8F3624;
-  --sand:#EADFC8;
+  --sand:#F2E2C6;
+  --honey:#E8C98B;
+  --honey-soft:#F5E6C8;
+  --cream:#F6F4EA;
   --serif:"Lora",Georgia,"Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --ease-out:cubic-bezier(.23,1,.32,1);
+  --r-pill:999px;
+  --r-card:24px;
+  --r-small:16px;
+  --r-field:14px;
   --shell:1200px;
   --gutter:32px;
   --head-h:76px;
@@ -85,16 +92,16 @@ body{
   background:var(--paper);
   color:var(--ink);
   font-family:var(--sans);
-  font-size:17px;
-  line-height:1.65;
+  font-size:16.5px;
+  line-height:1.6;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
 ::selection{background:var(--sand);color:var(--ink);}
 h1,h2,h3,blockquote,.lead{font-family:var(--serif);font-weight:500;color:var(--ink);}
 h1{font-size:clamp(2.9rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance;}
-h2{font-size:clamp(2rem,3.6vw,3.1rem);line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance;}
-h3{font-size:1.375rem;line-height:1.25;margin:0;}
+h2{font-size:clamp(2rem,3.15vw,2.8rem);line-height:1.08;letter-spacing:-.018em;margin:0;text-wrap:balance;}
+h3{font-size:1.3rem;line-height:1.24;margin:0;}
 p{margin:0;text-wrap:pretty;}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em;}
 img{display:block;max-width:100%;height:auto;}
@@ -102,6 +109,7 @@ button,input,textarea{font:inherit;color:inherit;}
 :where(a,button,input,textarea):focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
 
 .shell{width:min(var(--shell),100% - (var(--gutter) * 2));margin-inline:auto;}
+main section[id]{scroll-margin-top:calc(var(--head-h) + 8px);}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
 .skip{position:absolute;left:16px;top:-70px;z-index:300;background:var(--ink);color:var(--paper);padding:12px 18px;text-decoration:none;transition:top .16s ease;}
 .skip:focus{top:12px;}
@@ -141,14 +149,24 @@ button,input,textarea{font:inherit;color:inherit;}
 .desk-nav a[aria-current="location"]{color:var(--head-active);}
 .desk-nav a[aria-current="location"]::after{background:var(--head-active);}
 .head-phone{
-  flex:none;font-size:15px;font-weight:600;color:var(--head-fg);text-decoration:none;
+  display:none;flex:none;font-size:15px;font-weight:600;color:var(--head-fg);text-decoration:none;
   font-variant-numeric:tabular-nums;padding:8px 0;white-space:nowrap;transition:color .16s ease;
 }
 .head-phone:hover{color:var(--head-active);}
 .phone-short{display:none;}
+.head-cta{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;
+  border-radius:var(--r-pill);background:var(--accent);color:#FFFDF7;text-decoration:none;
+  font-size:.875rem;font-weight:600;line-height:1;white-space:nowrap;
+  transition:background-color .16s ease,transform .16s var(--ease-out);
+}
+.head-cta:hover{background:var(--accent-dark);}
+.head-cta:active{transform:scale(.97);}
+@media (min-width:1280px){.head-phone{display:block;}}
 .menu-toggle{
   display:none;width:44px;height:44px;border:0;background:transparent;color:var(--head-fg);
   cursor:pointer;margin-left:2px;flex:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+  border-radius:50%;transition:background-color .16s ease;
 }
 .menu-toggle span{display:block;width:22px;height:2px;background:currentColor;transition:background-color .16s ease;}
 .site-head:not(.is-solid) :where(a,button):focus-visible{outline-color:#F6F4EA;}
@@ -165,6 +183,7 @@ button,input,textarea{font:inherit;color:inherit;}
 .menu .brand img{filter:none;}
 .menu-logo{height:64px;width:auto;display:block;}
 .menu-close{position:relative;width:44px;height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer;flex:none;}
+.menu-close{border-radius:50%;}
 .menu-close span{position:absolute;left:11px;top:21px;width:22px;height:2px;background:currentColor;}
 .menu-close span:first-child{transform:rotate(45deg);}
 .menu-close span:last-child{transform:rotate(-45deg);}
@@ -196,27 +215,48 @@ body.menu-open{overflow:hidden;}
 .hero-shade{
   position:absolute;inset:0;z-index:-1;
   background:
-    linear-gradient(180deg,rgba(11,25,28,.72) 0%,rgba(11,25,28,.2) 30%,rgba(11,25,28,.52) 56%,rgba(11,25,28,.94) 100%),
-    linear-gradient(90deg,rgba(11,25,28,.46) 0%,rgba(11,25,28,0) 66%);
+    linear-gradient(180deg,rgba(11,25,28,.58) 0%,rgba(11,25,28,.12) 30%,rgba(11,25,28,.44) 56%,rgba(11,25,28,.9) 100%),
+    linear-gradient(90deg,rgba(11,25,28,.42) 0%,rgba(11,25,28,0) 68%);
 }
-.hero-inner{padding-top:150px;padding-bottom:64px;max-width:820px;}
-.hero h1{color:#F6F4EA;font-size:clamp(3rem,6.2vw,5.1rem);line-height:.98;letter-spacing:-.025em;}
-.hero-sub{margin-top:22px;max-width:34em;font-size:1.125rem;line-height:1.62;color:rgba(246,244,234,.93);}
-.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:30px;}
+.hero-inner{padding-top:150px;padding-bottom:56px;max-width:820px;}
+.hero h1{color:#F6F4EA;font-size:clamp(3rem,5.9vw,4.9rem);line-height:.98;letter-spacing:-.025em;}
+.hero-sub{margin-top:18px;max-width:34em;font-size:1.0625rem;line-height:1.58;color:rgba(246,244,234,.94);}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:26px;}
 .hero :where(a,button):focus-visible{outline-color:#F6F4EA;}
+.hero-sentinel{position:absolute;left:0;top:160px;width:1px;height:1px;pointer-events:none;}
 @media (prefers-reduced-motion:no-preference){
   .hero-inner{animation:hero-in .75s var(--ease-out) both;}
   @keyframes hero-in{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
 }
 
+/* photo ribbon on the hero seam */
+.photo-ribbon{
+  position:relative;z-index:3;display:flex;justify-content:flex-end;align-items:flex-start;
+  gap:14px;margin-top:-108px;padding-bottom:18px;pointer-events:none;
+}
+.ribbon-card{
+  flex:none;display:block;width:178px;aspect-ratio:3 / 4;margin:0;padding:0;overflow:hidden;
+  border:5px solid var(--surface);border-radius:var(--r-card);background:var(--paper-deep);
+  box-shadow:0 18px 38px rgba(9,27,25,.24);cursor:zoom-in;appearance:none;pointer-events:auto;
+  transition:transform .28s var(--ease-out),box-shadow .28s var(--ease-out);
+}
+.ribbon-card:nth-child(1){transform:rotate(-3deg) translateY(6px);}
+.ribbon-card:nth-child(2){transform:rotate(1.5deg);}
+.ribbon-card:nth-child(3){transform:rotate(-1deg) translateY(10px);}
+.ribbon-card img{display:block;width:100%;height:100%;object-fit:cover;}
+.ribbon-card:focus-visible{outline:3px solid var(--cream);outline-offset:4px;}
+@media (hover:hover) and (pointer:fine){
+  .ribbon-card:hover{transform:rotate(0) translateY(-4px);box-shadow:0 22px 44px rgba(9,27,25,.3);}
+}
+
 /* buttons */
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;
-  border:1px solid var(--ink);font-family:var(--sans);font-size:1rem;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;
+  border:1px solid var(--ink);border-radius:var(--r-pill);font-family:var(--sans);font-size:.9375rem;font-weight:600;line-height:1;
   text-decoration:none;cursor:pointer;
   transition:background-color .16s ease,color .16s ease,border-color .16s ease,transform .16s var(--ease-out);
 }
-.btn:active{transform:scale(.985);}
+.btn:active{transform:scale(.97);}
 .btn-primary{background:var(--accent);border-color:var(--accent);color:#FFFDF7;}
 .btn-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:#FFFDF7;}
 .btn-ghost{background:transparent;color:var(--ink);}
@@ -226,28 +266,28 @@ body.menu-open{overflow:hidden;}
 
 /* facts */
 .facts-band{background:var(--paper-deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;padding:24px 0;}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;padding:18px 0;}
 .fact{display:flex;align-items:baseline;gap:8px;padding:0 28px;border-left:1px solid var(--line);}
 .fact:first-child{border-left:0;padding-left:0;}
 .fact:last-child{padding-right:0;}
-.fact-num{font-family:var(--serif);font-size:2.35rem;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.fact-num{font-family:var(--serif);font-size:2.05rem;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
 .fact-unit{font-family:var(--serif);font-size:1.35rem;line-height:1;margin-left:-4px;}
 .fact-label{font-size:.875rem;line-height:1.35;color:var(--ink-soft);}
 .fact a{text-decoration:none;}
 .fact a:hover .fact-label{color:var(--accent-dark);}
 
 /* common sections */
-.section{padding:96px 0;}
+.section{padding:68px 0;}
 .section-surface{background:var(--surface);}
 .section-tint{background:var(--paper-deep);}
 .section-sand{background:var(--sand);}
-.section-head{max-width:780px;margin-bottom:40px;}
-.section-head h2{margin-bottom:18px;}
+.section-head{max-width:760px;margin-bottom:28px;}
+.section-head h2{margin-bottom:12px;}
 .section-lead{
-  font-size:clamp(1.2rem,1.9vw,1.5rem);line-height:1.5;color:var(--ink-soft);max-width:53ch;
+  font-size:clamp(1.08rem,1.55vw,1.28rem);line-height:1.48;color:var(--ink-soft);max-width:56ch;
 }
-.lead{font-size:clamp(1.65rem,2.8vw,2.25rem);line-height:1.28;letter-spacing:-.01em;max-width:32ch;text-wrap:balance;}
-.note{font-size:.875rem;line-height:1.5;color:var(--mute);}
+.lead{font-size:clamp(1.55rem,2.5vw,2rem);line-height:1.26;letter-spacing:-.01em;max-width:32ch;text-wrap:balance;}
+.note{font-size:.8125rem;line-height:1.5;color:var(--mute);}
 .text-link{
   display:inline-block;font-size:.95rem;font-weight:600;color:var(--accent-dark);text-decoration:none;
   border-bottom:1px solid var(--accent);padding-bottom:2px;transition:color .16s ease,border-color .16s ease;
@@ -255,23 +295,23 @@ body.menu-open{overflow:hidden;}
 .text-link:hover{color:var(--ink);border-color:var(--ink);}
 
 /* intro */
-.intro{display:grid;gap:40px;}
-.body-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;max-width:76ch;}
-.body-cols p{font-size:1.0625rem;line-height:1.7;color:var(--ink-soft);}
-.intro-note{margin:0;padding-top:20px;border-top:1px solid var(--line);max-width:76ch;font-size:.9375rem;line-height:1.55;color:var(--ink-soft);}
+.intro{display:grid;gap:28px;}
+.body-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:76ch;}
+.body-cols p{font-size:1rem;line-height:1.62;color:var(--ink-soft);}
+.intro-note{margin:0;padding-top:16px;border-top:1px solid var(--line);max-width:76ch;font-size:.9rem;line-height:1.55;color:var(--ink-soft);}
 .intro-note strong{font-weight:600;color:var(--ink);}
 @media (min-width:1025px){
-  .intro{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:24px 56px;align-items:start;}
+  .intro{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:18px 48px;align-items:start;}
   .intro .lead{grid-column:1;grid-row:1;}
-  .intro .body-cols{grid-column:2;grid-row:1 / span 2;max-width:none;gap:32px;}
+  .intro .body-cols{grid-column:2;grid-row:1 / span 2;max-width:none;gap:26px;}
   .intro .intro-note{grid-column:1;grid-row:2;align-self:end;max-width:none;}
 }
 
 /* houses */
 .houses{background:var(--surface);}
-.houses-gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px 16px;margin-bottom:56px;}
+.houses-gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px 14px;margin-bottom:12px;}
 .gallery-item{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
-.gallery-frame{overflow:hidden;background:var(--paper-deep);}
+.gallery-frame{overflow:hidden;background:var(--paper-deep);border-radius:var(--r-card);}
 .gallery-frame img{display:block;width:100%;height:100%;object-fit:cover;}
 .g-exterior{grid-column:span 8;}
 .g-exterior .gallery-frame{aspect-ratio:3/2;}
@@ -282,112 +322,131 @@ body.menu-open{overflow:hidden;}
 .g-wide{grid-column:span 6;}
 .g-wide .gallery-frame{aspect-ratio:3/2;}
 .gallery-item figcaption{font-size:.8125rem;line-height:1.4;color:var(--mute);}
-.houses-info{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:64px;padding-top:48px;border-top:1px solid var(--line);}
-.houses-copy h3{margin-bottom:16px;}
+.houses-info{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;padding-top:32px;border-top:1px solid var(--line);}
+.houses-copy h3{margin-bottom:12px;}
 .houses-copy p{color:var(--ink-soft);max-width:47ch;}
 .houses-copy .note{margin-top:18px;max-width:47ch;color:var(--mute);}
 .houses-copy .note strong{font-weight:600;color:var(--ink);}
-.spec-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line);}
+.spec-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);}
 .spec-group h4{font-family:var(--sans);font-size:.75rem;font-weight:700;line-height:1.3;color:var(--ink);margin:0 0 10px;letter-spacing:0;}
 .spec-group ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;}
 .spec-group li{font-size:.9375rem;line-height:1.45;color:var(--ink-soft);}
-.houses-aside{display:flex;flex-direction:column;gap:20px;}
-.houses-quote{margin:0;padding-top:20px;border-top:2px solid var(--accent);}
-.houses-quote blockquote{margin:0;font-size:1.35rem;line-height:1.4;font-style:italic;max-width:34ch;}
+.houses-aside{display:flex;flex-direction:column;gap:16px;}
+.houses-quote{margin:0;padding:22px 24px 20px;background:var(--paper);border-radius:var(--r-card);}
+.houses-quote blockquote{margin:0;font-size:1.25rem;line-height:1.38;font-style:italic;max-width:34ch;}
 .houses-quote figcaption{margin-top:12px;font-size:.8125rem;color:var(--mute);}
 .houses-aside .note{max-width:42ch;}
-.houses-book{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-top:20px;border-top:1px solid var(--line);}
+.houses-book{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:14px;border-top:1px solid var(--line);}
 .houses-book h3{font-size:1.2rem;}
 .houses-book .btn{width:100%;}
 
 /* territory */
-.territory{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start;}
-.territory-copy h2{margin-bottom:24px;}
+.territory{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:start;}
+.territory-copy h2{margin-bottom:16px;}
 .territory-copy p{color:var(--ink-soft);max-width:44ch;}
-.territory-copy .note{margin-top:18px;max-width:42ch;}
+.territory-copy .note{margin-top:14px;max-width:42ch;}
 .plain-list{
-  list-style:none;margin:28px 0 0;padding:24px 0 0;border-top:1px solid var(--line);
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;font-size:.95rem;line-height:1.45;
+  list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;font-size:.9rem;line-height:1.45;
 }
-.territory-media{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;}
-.territory-media .shot:nth-child(2){margin-top:44px;}
-.shot{margin:0;overflow:hidden;background:var(--paper-deep);}
+.territory-media{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;}
+.territory-media .shot:nth-child(2){margin-top:28px;}
+.shot{margin:0;overflow:hidden;background:var(--paper-deep);border-radius:var(--r-card);}
 .shot img{display:block;width:100%;height:100%;object-fit:cover;}
 .territory-media .shot{aspect-ratio:4/5;}
 .fig-caption{font-size:.8125rem;line-height:1.45;color:var(--mute);margin-top:8px;}
 
 /* quote */
-.quote-band{padding:80px 0;}
-.quote{margin:0;max-width:900px;}
-.quote::before{content:"";display:block;width:40px;height:2px;background:var(--accent);margin-bottom:28px;}
-.quote blockquote{margin:0;font-size:clamp(1.6rem,3.1vw,2.55rem);line-height:1.3;letter-spacing:-.012em;font-style:italic;text-wrap:balance;max-width:30ch;}
-.quote figcaption{margin-top:24px;font-family:var(--sans);font-size:.875rem;color:var(--ink-soft);}
+.quote-band{padding:26px 0;}
+.quote{margin:0;max-width:none;padding:32px 40px 30px;background:var(--sand);border-radius:32px;}
+.quote::before{content:"";display:block;width:32px;height:2px;background:var(--accent);margin-bottom:18px;}
+.quote blockquote{margin:0;font-size:clamp(1.4rem,2.4vw,1.95rem);line-height:1.3;letter-spacing:-.01em;font-style:italic;text-wrap:balance;max-width:36ch;}
+.quote figcaption{margin-top:16px;font-family:var(--sans);font-size:.875rem;color:var(--ink-soft);}
 
 /* location */
-.location-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.72fr);gap:32px;align-items:start;}
-.map-figure{margin:0;border:1px solid var(--line);background:var(--surface);}
-.map-figure img{width:100%;aspect-ratio:650/450;object-fit:cover;filter:saturate(.82) contrast(.98);}
-.map-figure figcaption{font-size:.8125rem;line-height:1.45;color:var(--mute);margin-top:10px;}
+.location-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.72fr);gap:24px;align-items:start;}
+.map-figure{margin:0;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-card);overflow:hidden;}
+.map-figure img{display:block;width:100%;aspect-ratio:650/450;object-fit:cover;filter:saturate(.82) contrast(.98);}
+.map-figure figcaption{font-size:.75rem;line-height:1.45;color:var(--mute);margin:0;padding:10px 16px 12px;}
 .sea-figure{margin:0;}
-.sea-figure img{width:100%;aspect-ratio:4/5;object-fit:cover;}
-.distance-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-.distance{padding:20px 24px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:4px;}
-.distance:first-child{border-left:0;padding-left:0;}
-.distance-num{font-family:var(--serif);font-size:1.75rem;line-height:1;font-variant-numeric:tabular-nums;}
+.sea-figure img{border-radius:var(--r-card);width:100%;aspect-ratio:4/5;object-fit:cover;}
+.distance-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;background:var(--surface);}
+.distance{padding:18px 22px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:4px;}
+.distance:first-child{border-left:0;padding-left:22px;}
+.distance-num{font-family:var(--serif);font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums;}
 .distance-label{font-size:.8125rem;line-height:1.4;color:var(--ink-soft);}
-.drive{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin-top:48px;padding-bottom:96px;}
-.drive h3{margin-bottom:12px;}
+.drive{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;margin-top:28px;padding-bottom:0;}
+.drive h3{margin-bottom:8px;}
 .drive p{max-width:60ch;color:var(--ink-soft);}
-.drive .drive-local{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);}
+.drive .drive-local{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
 .coord{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.95rem;color:var(--ink);}
 
 /* bar */
-.bar-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:64px;align-items:start;padding-bottom:96px;}
-.bar-copy h2{margin-bottom:20px;}
-.bar-menu{margin-top:0;padding-top:26px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:32px;}
-.bar-menu h3{font-size:1.2rem;margin-bottom:12px;}
+.bar-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:44px;align-items:start;padding-bottom:0;}
+.bar-copy h2{margin-bottom:14px;}
+.bar-menu{margin-top:0;padding-top:18px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.bar-menu h3{font-size:1.125rem;margin-bottom:8px;}
 .bar-menu ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;}
-.bar-menu li{font-size:1.0625rem;line-height:1.5;color:var(--ink-soft);}
-.bar-note{margin-top:28px;max-width:46ch;}
-.bar-quote{margin:36px 0 0;padding-top:24px;border-top:1px solid var(--line);max-width:38ch;}
-.bar-quote blockquote{margin:0;font-size:1.35rem;line-height:1.4;font-style:italic;}
+.bar-menu li{font-size:.98rem;line-height:1.5;color:var(--ink-soft);}
+.bar-note{margin-top:20px;max-width:46ch;}
+.bar-quote{margin:24px 0 0;padding-top:18px;border-top:1px solid var(--line);max-width:38ch;}
+.bar-quote blockquote{margin:0;font-size:1.25rem;line-height:1.4;font-style:italic;}
 .bar-quote figcaption{margin-top:12px;font-size:.8125rem;color:var(--mute);}
-.bar-media{display:grid;grid-template-columns:1fr .72fr;gap:16px;align-items:start;}
+.bar-media{display:grid;grid-template-columns:1fr .72fr;gap:14px;align-items:start;}
 .bar-media .shot{aspect-ratio:4/5;}
-.bar-media .shot:nth-child(2){margin-top:72px;}
+.bar-media .shot:nth-child(2){margin-top:42px;}
 .bar-media .fig-caption{grid-column:1 / -1;}
 
 /* reviews */
-.reviews-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:start;margin-bottom:40px;}
-.reviews-head h2{margin-bottom:20px;}
-.reviews-head .section-lead{max-width:52ch;color:var(--ink-soft);}
-.rating{display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding-top:6px;}
-.rating-num{font-family:var(--serif);font-size:clamp(3.2rem,5vw,4.4rem);line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-decoration:none;color:var(--ink);}
-.rating-num:hover{color:var(--accent-dark);}
-.rating-meta{font-size:.8125rem;line-height:1.45;color:var(--ink-soft);text-align:right;}
-.review-grid{columns:2;column-gap:56px;}
-.review{margin:0 0 36px;padding-top:22px;border-top:1px solid var(--line);break-inside:avoid;}
-.review blockquote{margin:0;font-size:1.25rem;line-height:1.45;letter-spacing:-.005em;}
-.review figcaption{margin-top:12px;font-size:.8125rem;color:var(--mute);}
-.praise{margin-top:32px;background:var(--paper-deep);padding:36px 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;}
-.praise h3{grid-column:1 / -1;font-size:1.5rem;}
-.praise-item{display:flex;flex-direction:column;gap:2px;}
-.praise-item strong{font-size:.875rem;font-weight:600;color:var(--ink);}
-.praise-item span{font-size:.95rem;line-height:1.5;color:var(--ink-soft);}
-.photo-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;}
-.photo-strip .shot{aspect-ratio:4/5;}
-.strip-caption{grid-column:1 / -1;font-size:.8125rem;color:var(--mute);margin-top:0;}
-.reviews-foot{margin-top:32px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding-bottom:96px;}
+.reviews{padding:20px 0 48px;}
+.reviews > .shell{position:relative;background:var(--ink);color:var(--cream);border-radius:36px;padding:42px 44px 36px;}
+.reviews-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start;margin-bottom:26px;}
+.reviews-head h2{margin-bottom:12px;color:var(--cream);}
+.reviews-head .section-lead{max-width:52ch;color:rgba(246,244,234,.82);}
+.rating{display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding-top:2px;}
+.rating-num{font-family:var(--serif);font-size:clamp(3rem,4.6vw,4rem);line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-decoration:none;color:var(--honey);transition:color .16s ease;}
+.rating-num:hover{color:var(--cream);}
+.rating-meta{font-size:.8125rem;line-height:1.45;color:rgba(246,244,234,.78);text-align:right;}
+.review-grid{display:flex;align-items:flex-start;gap:14px;margin:0 -4px;padding:4px 4px 10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.review-grid::-webkit-scrollbar{display:none;}
+.review-rail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px;font-size:.75rem;line-height:1.4;color:rgba(246,244,234,.78);}
+.review-rail-nav{display:flex;gap:8px;flex:none;}
+.rail-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid rgba(246,244,234,.35);border-radius:50%;background:rgba(246,244,234,.08);color:var(--cream);font-family:var(--sans);font-size:1.1rem;line-height:1;cursor:pointer;transition:background-color .16s ease,transform .16s var(--ease-out);}
+.rail-btn:hover{background:rgba(246,244,234,.18);}
+.rail-btn:active{transform:scale(.94);}
+.rail-btn:focus-visible{outline:2px solid var(--cream);outline-offset:2px;}
+.review{
+  display:flex;flex-direction:column;flex:0 0 calc((100% - 32px) / 3);width:auto;margin:0;padding:18px 18px 16px;scroll-snap-align:start;
+  background:var(--surface);color:var(--ink);border-radius:var(--r-card);box-shadow:0 12px 28px rgba(6,24,23,.2);
+}
+.review-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.review-person{display:flex;align-items:center;gap:10px;min-width:0;}
+.review-avatar{display:inline-flex;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--honey-soft);color:var(--ink);font-family:var(--serif);font-weight:600;font-size:1.05rem;line-height:1;}
+.review-person > div{min-width:0;}
+.review-author{font-family:var(--serif);font-size:1.08rem;font-weight:600;line-height:1.2;letter-spacing:-.01em;margin:0;color:var(--ink);}
+.review-date{margin:2px 0 0;font-size:.75rem;line-height:1.35;color:var(--mute);}
+.review-source{flex:none;display:inline-flex;align-items:center;min-height:24px;padding:0 9px;border-radius:var(--r-pill);background:var(--sand);color:var(--ink);font-size:.6875rem;font-weight:600;line-height:1;white-space:nowrap;}
+.review-stars{margin:12px 0 8px;font-family:Georgia,"Times New Roman",serif;font-size:.875rem;line-height:1;letter-spacing:.08em;color:#A0641C;}
+.review-text{margin:0;font-family:var(--sans);font-size:.9375rem;font-weight:400;line-height:1.55;letter-spacing:0;color:var(--ink-soft);}
+.review-text p{margin:0 0 .62em;text-wrap:pretty;}
+.review-text p:last-child{margin-bottom:0;}
+.photo-strip{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(246,244,234,.16);}
+.photo-strip .shot{flex:0 0 96px;width:96px;aspect-ratio:4/5;border-radius:var(--r-small);background:rgba(246,244,234,.1);}
+.strip-caption{flex:1;min-width:0;font-size:.8125rem;line-height:1.5;color:rgba(246,244,234,.78);margin:0;}
+.reviews-foot{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding-bottom:0;}
+.reviews-foot .btn{min-height:44px;padding:0 18px;font-size:.8125rem;}
+.reviews .note{color:rgba(246,244,234,.76);}
+.reviews .shot-open:focus-visible,.reviews .btn-light:focus-visible,.rating-num:focus-visible{outline-color:var(--cream);}
 
 /* booking */
-.booking-grid{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:56px;align-items:start;padding-bottom:96px;}
-.form{display:grid;gap:20px;}
-.field{display:grid;gap:8px;}
-.field label{font-size:.875rem;font-weight:600;color:var(--ink);}
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.booking-grid{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:40px;align-items:start;padding-bottom:0;}
+.form{display:grid;gap:16px;}
+.field{display:grid;gap:6px;}
+.field label{font-size:.8125rem;font-weight:600;color:var(--ink);}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .input{
-  width:100%;min-height:50px;padding:12px 14px;background:var(--surface);border:1px solid #75877D;
-  border-radius:0;font-size:1rem;line-height:1.4;color:var(--ink);
+  width:100%;min-height:48px;padding:11px 14px;background:var(--surface);border:1px solid #75877D;
+  border-radius:var(--r-field);font-size:.95rem;line-height:1.4;color:var(--ink);
   transition:border-color .16s ease,background-color .16s ease;
 }
 .input:hover{border-color:var(--ink-soft);}
@@ -396,71 +455,72 @@ textarea.input{min-height:104px;resize:vertical;}
 .input::placeholder{color:var(--mute);opacity:1;}
 .hint{font-size:.8125rem;line-height:1.45;color:var(--mute);}
 .field-error{margin:0;font-size:.8125rem;line-height:1.4;color:var(--accent-dark);font-weight:600;}
-.form-actions{display:grid;gap:12px;margin-top:4px;}
+.form-actions{display:grid;gap:10px;margin-top:2px;}
 .form-actions .btn{width:100%;}
 .form-note{font-size:.8125rem;line-height:1.5;color:var(--mute);max-width:52ch;}
 .form-consent{margin:0;max-width:52ch;font-size:.8125rem;line-height:1.5;color:var(--ink-soft);}
 .rules-placeholder{color:var(--accent-dark);border-bottom:1px dashed currentColor;white-space:nowrap;}
-.status{margin-top:8px;padding:16px 20px;border:1px solid var(--accent);background:#FBF3EE;font-size:.9375rem;line-height:1.5;color:var(--ink);}
+.status{margin-top:6px;padding:14px 16px;border:1px solid var(--line);background:var(--sand);border-radius:var(--r-small);font-size:.9rem;line-height:1.5;color:var(--ink);}
 .status a{color:var(--accent-dark);font-weight:600;}
-.contact-card{background:var(--paper-deep);padding:32px;border-top:2px solid var(--accent);}
-.contact-logo{width:150px;height:auto;margin-bottom:24px;}
-.contact-card h3{font-size:1.3rem;margin-bottom:16px;}
-.contact-list{display:grid;gap:12px;margin:0 0 28px;padding:0;list-style:none;}
+.contact-card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:28px 26px 26px;}
+.contact-logo{width:140px;height:auto;margin-bottom:18px;}
+.contact-card h3{font-size:1.25rem;margin-bottom:12px;}
+.contact-list{display:grid;gap:10px;margin:0 0 22px;padding:0;list-style:none;}
 .contact-list li{display:grid;gap:2px;}
 .contact-list .label{font-size:.75rem;line-height:1.4;color:var(--mute);}
 .contact-list a,.contact-list span{font-size:1rem;line-height:1.45;color:var(--ink);text-decoration:none;}
 .contact-list a:hover{color:var(--accent-dark);}
-.contact-rule{border:0;border-top:1px solid var(--line);margin:0 0 24px;}
+.contact-rule{border:0;border-top:1px solid var(--line);margin:0 0 20px;}
 .check-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.9375rem;line-height:1.45;color:var(--ink-soft);}
-.contact-address{margin-top:24px;font-size:.9375rem;line-height:1.55;color:var(--ink-soft);}
+.contact-address{margin-top:18px;font-size:.9rem;line-height:1.55;color:var(--ink-soft);}
 .contact-address .coord{display:inline-block;margin-top:4px;}
-.contact-prices{margin-top:20px;font-size:.875rem;line-height:1.5;color:var(--ink-soft);}
+.contact-prices{margin-top:14px;font-size:.8125rem;line-height:1.5;color:var(--ink-soft);}
 
 /* footer */
-.site-foot{background:var(--paper-deep);border-top:1px solid var(--line);padding:64px 0 24px;}
-.foot-grid{display:grid;grid-template-columns:1.15fr .85fr 1fr 1.1fr;gap:40px;}
-.foot-logo{width:170px;height:auto;margin-bottom:16px;}
+.site-foot{background:var(--paper-deep);border-top:1px solid var(--line);padding:48px 0 20px;}
+.foot-grid{display:grid;grid-template-columns:1.15fr .85fr 1fr 1.1fr;gap:32px;}
+.foot-logo{width:160px;height:auto;margin-bottom:12px;}
 .foot-brand p{font-size:.9375rem;line-height:1.55;color:var(--ink-soft);max-width:24ch;}
 .foot-col h3{font-family:var(--sans);font-size:.8125rem;font-weight:700;line-height:1.3;margin-bottom:14px;letter-spacing:0;}
 .foot-col p,.foot-col a,.foot-col span{display:block;font-size:.9375rem;line-height:1.55;color:var(--ink-soft);text-decoration:none;max-width:30ch;padding:2px 0;}
 .foot-col a:hover{color:var(--accent-dark);text-decoration:underline;}
-.foot-bottom{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:.8125rem;color:var(--mute);}
+.foot-bottom{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-size:.8125rem;color:var(--mute);}
 
 /* attractions */
 .attractions{background:var(--paper);}
 .attractions-groups{border-top:1px solid var(--line);}
-.attractions-group{padding:36px 0 42px;border-bottom:1px solid var(--line);}
-.attractions-group-head{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:6px 18px;margin-bottom:22px;}
-.attractions-group-head h3{grid-column:1;font-size:clamp(1.75rem,2.8vw,2.15rem);line-height:1.12;margin:0;}
-.attractions-group-time{grid-column:2;font-size:.8125rem;line-height:1.45;font-weight:600;color:var(--accent-dark);margin:0;}
-.attractions-group-lead{grid-column:1 / -1;font-size:.9375rem;line-height:1.55;color:var(--ink-soft);max-width:68ch;margin:2px 0 0;}
-.attractions-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;align-items:stretch;}
-.attraction-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:0;}
+.attractions-group{padding:26px 0 28px;border-bottom:1px solid var(--line);}
+.attractions-group-head{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:5px 16px;margin-bottom:16px;}
+.attractions-group-head h3{grid-column:1;font-size:clamp(1.55rem,2.3vw,1.9rem);line-height:1.12;margin:0;}
+.attractions-group-time{grid-column:2;font-size:.78rem;line-height:1.45;font-weight:600;color:var(--accent-dark);margin:0;}
+.attractions-group-lead{grid-column:1 / -1;font-size:.9rem;line-height:1.5;color:var(--ink-soft);max-width:68ch;margin:2px 0 0;}
+.attractions-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px;align-items:stretch;}
+.attraction-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);}
 .attraction-photo{display:block;position:relative;width:100%;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:var(--paper-deep);text-align:left;cursor:zoom-in;appearance:none;}
-.attraction-photo img{display:block;width:100%;aspect-ratio:16 / 10;object-fit:cover;transition:transform .55s var(--ease-out);}
+.attraction-photo img{display:block;width:100%;aspect-ratio:16 / 10;object-fit:cover;transition:transform .35s var(--ease-out);}
 @media (hover:hover) and (pointer:fine){
-  .attraction-photo:hover img{transform:scale(1.035);}
+  .attraction-photo:hover img{transform:scale(1.03);}
 }
-.attraction-photo:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
-.attraction-card-body{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px;}
-.attraction-card h4{font-family:var(--serif);font-size:clamp(1.35rem,2vw,1.6rem);line-height:1.2;margin:0 0 8px;color:var(--ink);}
-.attraction-meta{font-size:.8125rem;line-height:1.45;color:var(--accent-dark);margin:0 0 12px;font-variant-numeric:tabular-nums;}
-.attraction-text{flex:1 1 auto;font-size:.95rem;line-height:1.6;color:var(--ink-soft);margin:0 0 20px;max-width:62ch;}
-.attraction-card-foot{display:flex;align-items:baseline;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;margin-top:auto;}
-.attraction-map{display:inline-flex;align-items:baseline;gap:5px;font-size:.8125rem;font-weight:600;line-height:1.4;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px;}
-.attraction-map:hover{color:var(--accent-dark);border-color:var(--accent-dark);}
-.attraction-map:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
-.attraction-credit{max-width:64%;margin-left:auto;font-size:.6875rem;line-height:1.4;color:var(--mute);text-align:right;text-decoration:none;overflow-wrap:anywhere;}
+.attraction-photo:focus-visible{outline:3px solid var(--ink);outline-offset:-5px;}
+.attraction-card-body{display:flex;flex-direction:column;flex:1;padding:18px 20px 18px;}
+.attraction-card h4{font-family:var(--serif);font-size:clamp(1.25rem,1.7vw,1.48rem);line-height:1.22;margin:0 0 6px;color:var(--ink);}
+.attraction-meta{font-size:.75rem;line-height:1.45;color:var(--accent-dark);margin:0 0 8px;font-variant-numeric:tabular-nums;}
+.attraction-text{flex:1 1 auto;font-size:.9rem;line-height:1.55;color:var(--ink-soft);margin:0 0 14px;max-width:62ch;}
+.attraction-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-top:auto;}
+.attraction-map{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--paper);color:var(--ink);font-size:.78rem;font-weight:600;line-height:1;text-decoration:none;transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .16s var(--ease-out);}
+.attraction-map:hover{color:var(--ink);background:var(--sand);border-color:var(--ink-soft);}
+.attraction-map:active{transform:scale(.97);}
+.attraction-map:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+.attraction-credit{max-width:62%;margin-left:auto;font-size:.6875rem;line-height:1.4;color:var(--mute);text-align:right;text-decoration:none;overflow-wrap:anywhere;}
 .attraction-credit:hover{color:var(--ink);text-decoration:underline;}
 .attraction-credit:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
-.attractions-note{margin-top:24px;max-width:84ch;}
+.attractions-note{margin-top:18px;max-width:88ch;}
 
 /* responsive */
 /* reference-inspired enhancements: booking bar, gallery lightbox, FAQ */
 .fact-cta{border-left:1px solid var(--line);padding:0 0 0 28px;align-items:center;justify-content:flex-end;}
 .fact-cta .btn{white-space:nowrap;}
-.gallery-hint{grid-column:1 / -1;font-size:.8125rem;line-height:1.4;color:var(--mute);margin:0;}
+.gallery-hint{grid-column:1 / -1;font-size:.78rem;line-height:1.4;color:var(--mute);margin:0 0 24px;}
 .gallery-frame{display:block;width:100%;margin:0;padding:0;border:0;text-align:left;color:inherit;background:var(--paper-deep);cursor:zoom-in;appearance:none;}
 .shot-open{display:block;width:100%;height:100%;margin:0;padding:0;border:0;background:none;cursor:zoom-in;appearance:none;}
 .gallery-frame:focus-visible,.shot-open:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
@@ -470,46 +530,46 @@ textarea.input{min-height:104px;resize:vertical;}
 }
 
 /* photo lightbox */
-.lightbox{position:fixed;inset:0;z-index:300;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:rgba(11,25,28,.97);color:#F6F4EA;overflow:hidden;}
+.lightbox{position:fixed;inset:0;z-index:300;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:rgba(12,29,27,.97);color:#F6F4EA;overflow:hidden;}
 .lightbox[open]{display:flex;flex-direction:column;}
 .lightbox::backdrop{background:rgba(11,25,28,.7);}
-.lightbox-close{position:absolute;top:18px;right:20px;z-index:2;width:44px;height:44px;border:1px solid rgba(246,244,234,.35);background:rgba(11,25,28,.35);color:#F6F4EA;cursor:pointer;}
+.lightbox-close{position:absolute;top:18px;right:20px;z-index:2;width:44px;height:44px;border:1px solid rgba(246,244,234,.35);border-radius:50%;background:rgba(246,244,234,.08);color:#F6F4EA;cursor:pointer;transition:background-color .16s ease,transform .16s var(--ease-out);}
+.lightbox-close:hover{background:rgba(246,244,234,.18);}
+.lightbox-close:active{transform:scale(.94);}
 .lightbox-close span{position:absolute;left:11px;top:21px;width:22px;height:2px;background:currentColor;}
 .lightbox-close span:first-child{transform:rotate(45deg);}
 .lightbox-close span:last-child{transform:rotate(-45deg);}
 .lightbox-figure{flex:1 1 auto;min-height:0;margin:0;padding:56px 24px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;}
-.lightbox-img{display:block;max-width:100%;max-height:calc(100vh - 220px);max-height:calc(100svh - 220px);width:auto;height:auto;object-fit:contain;box-shadow:0 24px 80px rgba(0,0,0,.35);}
+.lightbox-img{display:block;max-width:100%;max-height:calc(100vh - 220px);max-height:calc(100svh - 220px);width:auto;height:auto;object-fit:contain;border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,.35);}
 .lightbox-caption{font-family:var(--serif);font-size:clamp(1.05rem,1.9vw,1.4rem);line-height:1.3;text-align:center;max-width:56ch;color:#F6F4EA;margin:0;}
 .lightbox-bar{display:flex;align-items:center;justify-content:center;gap:18px;padding:0 20px 20px;}
-.lightbox-nav{width:48px;height:48px;border:1px solid rgba(246,244,234,.35);background:transparent;color:#F6F4EA;font-family:var(--sans);font-size:1.25rem;line-height:1;cursor:pointer;}
-.lightbox-nav:hover{border-color:#F6F4EA;}
+.lightbox-nav{width:48px;height:48px;border:1px solid rgba(246,244,234,.35);border-radius:50%;background:rgba(246,244,234,.06);color:#F6F4EA;font-family:var(--sans);font-size:1.25rem;line-height:1;cursor:pointer;transition:background-color .16s ease,border-color .16s ease,transform .16s var(--ease-out);}
+.lightbox-nav:hover{border-color:#F6F4EA;background:rgba(246,244,234,.16);}
+.lightbox-nav:active{transform:scale(.94);}
 .lightbox-count{font-size:.8125rem;line-height:1;letter-spacing:.02em;color:rgba(246,244,234,.75);min-width:64px;text-align:center;font-variant-numeric:tabular-nums;}
 .lightbox :where(button):focus-visible{outline:2px solid #F6F4EA;outline-offset:3px;}
 body.lightbox-open{overflow:hidden;}
 
 /* FAQ inside booking */
-.faq{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:56px;align-items:start;padding-top:48px;border-top:1px solid var(--line);}
+.faq{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:36px;align-items:start;padding-top:32px;border-top:1px solid var(--line);}
 .faq-intro h3{font-size:clamp(1.8rem,2.6vw,2.2rem);line-height:1.12;margin:0 0 16px;}
 .faq-intro p{max-width:40ch;color:var(--ink-soft);}
 .faq-list{display:block;}
 .faq-item{border-bottom:1px solid var(--line);}
-.faq-item summary{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:20px 0;cursor:pointer;list-style:none;font-family:var(--serif);font-size:1.25rem;line-height:1.3;color:var(--ink);}
+.faq-item summary{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:16px 0;cursor:pointer;list-style:none;font-family:var(--serif);font-size:1.15rem;line-height:1.3;color:var(--ink);}
 .faq-item summary::-webkit-details-marker{display:none;}
 .faq-item summary::after{content:"+";flex:none;font-family:var(--sans);font-size:1.4rem;line-height:1;color:var(--accent-dark);}
 .faq-item[open] summary::after{content:"−";}
 .faq-item summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
-.faq-item p{padding:0 0 20px;max-width:65ch;font-size:1rem;line-height:1.65;color:var(--ink-soft);}
+.faq-item p{padding:0 0 16px;max-width:65ch;font-size:.95rem;line-height:1.6;color:var(--ink-soft);}
 
 @media (max-width:1180px){
-  .head-inner{gap:16px;}
-  .brand-logo{height:60px;}
-  .desk-nav a{font-size:13.5px;padding:10px 8px;}
-  .desk-nav a::after{left:8px;right:8px;}
+  .head-inner{gap:14px;}
+  .brand-logo{height:58px;}
+  .desk-nav a{font-size:13px;padding:10px 6px;}
+  .desk-nav a::after{left:6px;right:6px;}
+  .head-cta{font-size:.8125rem;padding:0 14px;}
   .head-phone{font-size:14px;}
-}
-@media (max-width:1040px){
-  .phone-full{display:none;}
-  .phone-short{display:inline;}
 }
 @media (max-width:1024px){
   :root{--head-h:64px;--gutter:24px;}
@@ -517,42 +577,60 @@ body.lightbox-open{overflow:hidden;}
   .brand-logo{height:52px;}
   .desk-nav{display:none;}
   .menu-toggle{display:flex;}
-  .head-phone{margin-left:auto;font-size:14px;}
-  .hero-inner{padding-top:120px;padding-bottom:52px;}
+  .head-phone{display:none;}
+  .head-cta{margin-left:auto;padding:0 16px;font-size:.875rem;}
+  .hero-inner{padding-top:120px;padding-bottom:44px;}
+  .photo-ribbon{justify-content:flex-start;overflow-x:auto;margin-top:0;padding:16px 0 4px;gap:12px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .photo-ribbon::-webkit-scrollbar{display:none;}
+  .ribbon-card{width:176px;transform:none;border:0;box-shadow:0 8px 20px rgba(9,27,25,.16);scroll-snap-align:start;}
+  .ribbon-card:nth-child(1),.ribbon-card:nth-child(2),.ribbon-card:nth-child(3){transform:none;}
+  .ribbon-card:focus-visible{outline-color:var(--ink);}
+  .review-grid{columns:2;column-gap:14px;}
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .fact-cta{grid-column:1 / -1;border-left:0;border-top:1px solid var(--line);padding:14px 0 0;margin-top:10px;align-items:stretch;justify-content:flex-start;}
+  .fact-cta .btn{width:100%;}
 }
 @media (max-width:900px){
   .hero-bg{object-position:50% 55%;}
   .houses-gallery{grid-template-columns:repeat(12,minmax(0,1fr));}
-  .houses-info{grid-template-columns:1fr;gap:40px;}
-  .territory,.location-grid,.bar-grid,.booking-grid{grid-template-columns:1fr;gap:40px;}
+  .houses-info{grid-template-columns:1fr;gap:32px;}
+  .territory,.location-grid,.booking-grid{grid-template-columns:1fr;gap:32px;}
   .sea-figure{max-width:420px;}
-  .drive{grid-template-columns:1fr;align-items:start;gap:20px;padding-bottom:64px;}
-  .reviews-head{grid-template-columns:1fr;gap:24px;align-items:start;}
-  .rating{flex-direction:row;align-items:baseline;gap:12px;}
-  .rating-meta{text-align:left;}
-  .review-grid{columns:1;}
-  .bar-grid{display:flex;flex-direction:column;padding-bottom:64px;}
+  .drive{grid-template-columns:1fr;align-items:start;gap:16px;padding-bottom:0;}
+  .bar-grid{display:flex;flex-direction:column;align-items:stretch;gap:28px;padding-bottom:0;}
   .bar-media{order:-1;}
-  .booking-grid{padding-bottom:64px;}
+  .reviews-head{grid-template-columns:1fr;gap:10px;align-items:start;}
+  .rating{flex-direction:row;align-items:baseline;gap:10px;}
+  .rating-meta{text-align:left;}
+  .booking-grid{padding-bottom:0;}
   .foot-grid{grid-template-columns:1fr 1fr;}
+  .faq{grid-template-columns:1fr;gap:20px;padding-top:28px;}
+  .attractions-list{gap:16px 14px;}
+  .attraction-card-body{padding:16px 16px;}
 }
 @media (max-width:680px){
   :root{--gutter:20px;}
-  body{font-size:16.5px;}
-  h1{font-size:clamp(2.45rem,10.5vw,3.4rem);}
-  h2{font-size:clamp(1.8rem,7vw,2.4rem);}
-  .section{padding:64px 0;}
-  .section-head{margin-bottom:32px;}
-  .section-lead{font-size:1.15rem;line-height:1.5;}
-  .hero h1{font-size:clamp(2.8rem,12vw,3.8rem);}
-  .hero-sub{font-size:1.0625rem;}
-  .hero-inner{padding-top:100px;padding-bottom:40px;}
+  body{font-size:16px;}
+  h1{font-size:clamp(2.35rem,10.5vw,3.3rem);}
+  h2{font-size:clamp(1.75rem,6.8vw,2.25rem);}
+  .section{padding:44px 0;}
+  .section-head{margin-bottom:22px;}
+  .section-head h2{margin-bottom:10px;}
+  .section-lead{font-size:1.03rem;line-height:1.5;}
+  .hero h1{font-size:clamp(2.65rem,11.5vw,3.6rem);}
+  .hero-sub{font-size:1rem;margin-top:14px;}
+  .hero-inner{padding-top:100px;padding-bottom:38px;}
+  .hero-actions{margin-top:22px;}
   .hero-actions .btn{flex:1 1 100%;}
-  .fact{padding:0 14px;gap:6px;}
-  .fact-num{font-size:1.85rem;}
-  .fact-label{font-size:.75rem;}
-  .body-cols{grid-template-columns:1fr;gap:24px;}
-  .houses-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;margin-bottom:40px;}
+  .photo-ribbon{padding-top:14px;}
+  .ribbon-card{width:164px;border-radius:20px;}
+  .facts{padding:14px 0;}
+  .fact{padding:0 12px;gap:5px;}
+  .fact-num{font-size:1.8rem;}
+  .fact-label{font-size:.72rem;}
+  .body-cols{grid-template-columns:1fr;gap:18px;}
+  .intro{gap:22px;}
+  .houses-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;margin-bottom:10px;}
   .g-exterior,.g-wide,.g-mobile-full{grid-column:1 / -1;}
   .g-exterior .gallery-frame{aspect-ratio:3/2;}
   .g-wide .gallery-frame{aspect-ratio:3/2;}
@@ -563,34 +641,83 @@ body.lightbox-open{overflow:hidden;}
   .g-small.g-wide .gallery-frame{aspect-ratio:3/2;}
   .g-small.g-mobile-full{grid-column:1 / -1;}
   .g-small.g-mobile-full .gallery-frame{aspect-ratio:3/4;}
+  .gallery-hint{margin-bottom:18px;}
+  .houses-info{padding-top:26px;gap:26px;}
+  .houses-quote{padding:18px 18px 16px;}
+  .houses-quote blockquote{font-size:1.15rem;}
   .plain-list{grid-template-columns:1fr;gap:8px;}
-  .spec-groups{grid-template-columns:1fr;gap:20px;}
-  .territory-media .shot:nth-child(2){margin-top:28px;}
-  .quote-band{padding:56px 0;}
+  .spec-groups{grid-template-columns:1fr;gap:16px;}
+  .territory-media .shot:nth-child(2){margin-top:20px;}
+  .territory-copy h2{margin-bottom:14px;}
+  .quote-band{padding:18px 0;}
+  .quote{padding:24px 20px 22px;border-radius:26px;}
   .quote blockquote{font-size:1.3rem;max-width:100%;text-wrap:pretty;}
   .distance-strip{grid-template-columns:1fr 1fr;}
-  .distance{padding:16px 0;border-left:0;}
-  .distance:nth-child(even){padding-left:20px;border-left:1px solid var(--line);}
+  .distance{padding:14px 16px;border-left:0;}
+  .distance:first-child{padding-left:16px;}
+  .distance:nth-child(even){padding-left:18px;border-left:1px solid var(--line);}
   .distance:nth-child(n+3){border-top:1px solid var(--line);}
-  .praise{grid-template-columns:1fr;padding:28px 24px;}
-  .photo-strip{grid-template-columns:1fr 1fr;}
-  .photo-strip .shot:nth-child(3){grid-column:1 / -1;aspect-ratio:16/9;}
-  .reviews-foot{padding-bottom:64px;}
+  .distance-num{font-size:1.4rem;}
+  .bar-media .shot:nth-child(2){margin-top:24px;}
+  .reviews{padding:12px 0 32px;}
+  .reviews > .shell{padding:26px 18px 22px;border-radius:28px;}
+  .reviews-head{margin-bottom:20px;gap:8px;}
+  .reviews-head .section-lead{font-size:1rem;}
+  .rating-num{font-size:2.8rem;}
+  .review{padding:17px 16px 15px;border-radius:22px;}
+  .review-text{font-size:.9375rem;}
+  .photo-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;padding-top:16px;}
+  .photo-strip .shot{flex:none;width:auto;aspect-ratio:4/5;border-radius:14px;}
+  .strip-caption{grid-column:1 / -1;font-size:.78rem;}
+  .reviews-foot{margin-top:18px;gap:12px;}
+  .reviews-foot .btn{width:100%;}
   .field-row{grid-template-columns:1fr;}
-  .contact-card{padding:24px 20px;}
-  .foot-grid{grid-template-columns:1fr;gap:28px;}
-  .foot-bottom{margin-top:32px;}
-  .site-foot{padding-top:48px;}
+  .contact-card{padding:22px 18px 20px;border-radius:24px;}
+  .faq{padding-top:24px;gap:16px;}
+  .faq-intro h3{font-size:1.6rem;margin-bottom:8px;}
+  .faq-item summary{font-size:1.1rem;padding:14px 0;}
+  .foot-grid{grid-template-columns:1fr;gap:24px;}
+  .foot-bottom{margin-top:26px;}
+  .site-foot{padding-top:40px;}
+  .lightbox-figure{padding:56px 16px 8px;}
+  .lightbox-img{max-height:calc(100vh - 230px);max-height:calc(100svh - 230px);border-radius:14px;}
+  .lightbox-nav{width:46px;height:46px;}
+  .lightbox-close{top:12px;right:12px;}
+  .attractions-group{padding:22px 0 24px;}
+  .attractions-group-head{grid-template-columns:1fr;gap:4px;margin-bottom:14px;}
+  .attractions-group-head h3{font-size:1.5rem;}
+  .attractions-group-time{grid-column:1;font-size:.75rem;}
+  .attractions-group-lead{font-size:.875rem;}
+  .attractions-list{grid-template-columns:1fr;gap:12px;}
+  .attraction-card{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:stretch;}
+  .attraction-photo{height:100%;min-height:190px;border-radius:0;}
+  .attraction-photo img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;}
+  .attraction-card-body{display:flex;flex-direction:column;min-width:0;padding:14px 14px 12px;}
+  .attraction-card h4{font-size:1.18rem;line-height:1.2;margin-bottom:4px;}
+  .attraction-meta{font-size:.7rem;margin-bottom:6px;}
+  .attraction-text{font-size:.84rem;line-height:1.48;margin-bottom:10px;}
+  .attraction-card-foot{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:6px 10px;}
+  .attraction-map{min-height:44px;padding:0 14px;font-size:.75rem;}
+  .attraction-credit{max-width:100%;margin-left:0;text-align:left;font-size:.65rem;}
+  .attractions-note{margin-top:14px;}
 }
 @media (max-width:520px){
   .hero-actions{flex-direction:column;align-items:stretch;}
   .menu-top{min-height:64px;}
   .menu-nav a{font-size:1.7rem;}
   .facts{grid-template-columns:1fr 1fr;}
-  .fact:nth-child(3){grid-column:1 / -1;border-left:0;padding-left:0;padding-top:14px;margin-top:12px;border-top:1px solid var(--line);}
-  .photo-strip{grid-template-columns:1fr;}
-  .photo-strip .shot:nth-child(3){aspect-ratio:4/5;grid-column:auto;}
-  .contact-logo{width:130px;}
+  .fact:nth-child(3){grid-column:1 / -1;border-left:0;padding-left:0;padding-top:12px;margin-top:8px;border-top:1px solid var(--line);}
+  .contact-logo{width:125px;}
+  .head-cta{padding:0 14px;font-size:.8125rem;}
+  .attraction-card{grid-template-columns:112px minmax(0,1fr);}
+  .attraction-photo{min-height:210px;}
+  .attraction-card-body{padding:13px 12px 11px;}
+  .attraction-card h4{font-size:1.08rem;}
+  .attraction-text{font-size:.82rem;}
+}
+@media (max-width:1180px){
+  .review-grid{gap:12px;}
+  .review{flex:0 0 min(88%,460px);}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
@@ -602,47 +729,18 @@ body.lightbox-open{overflow:hidden;}
   .btn-primary:hover{background:var(--accent);border-color:var(--accent);}
   .btn-ghost:hover{background:transparent;color:var(--ink);}
   .btn-light:hover{background:transparent;border-color:rgba(246,244,234,.66);color:#F6F4EA;}
+  .head-cta:hover{background:var(--accent);}
   .head-phone:hover,.desk-nav a:hover,.desk-nav a[aria-current="location"]:hover{color:var(--head-fg);}
   .desk-nav a[aria-current="location"]{color:var(--head-active);}
   .text-link:hover{color:var(--accent-dark);border-color:var(--accent);}
   .fact a:hover .fact-label{color:var(--ink-soft);}
-  .rating-num:hover{color:var(--ink);}
+  .rating-num:hover{color:var(--honey);}
+  .attraction-map:hover{background:var(--paper);border-color:var(--line);color:var(--ink);}
+  .rail-btn:hover{background:rgba(246,244,234,.08);}
   .contact-list a:hover{color:var(--ink);}
   .foot-col a:hover{color:var(--ink-soft);text-decoration:none;}
   .menu-nav a:hover{color:var(--ink);}
   .menu-foot a:hover{color:var(--ink);}
-}
-
-@media (max-width:1024px){
-  .facts{grid-template-columns:repeat(3,minmax(0,1fr));}
-  .fact-cta{grid-column:1 / -1;border-left:0;border-top:1px solid var(--line);padding:16px 0 0;margin-top:12px;align-items:stretch;justify-content:flex-start;}
-  .fact-cta .btn{width:100%;}
-}
-@media (max-width:900px){
-  .faq{grid-template-columns:1fr;gap:24px;padding-top:36px;}
-  .faq-item summary{font-size:1.15rem;padding:16px 0;}
-}
-@media (max-width:680px){
-  .facts{grid-template-columns:1fr 1fr;}
-  .fact-cta{grid-column:1 / -1;border-left:0;border-top:1px solid var(--line);padding:16px 0 0;margin-top:6px;align-items:stretch;justify-content:flex-start;}
-  .fact-cta .btn{width:100%;}
-  .lightbox-figure{padding:56px 16px 8px;}
-  .lightbox-img{max-height:calc(100vh - 230px);max-height:calc(100svh - 230px);}
-  .lightbox-nav{width:46px;height:46px;}
-  .lightbox-close{top:12px;right:12px;}
-}
-@media (max-width:900px){
-  .attractions-group{padding:28px 0 34px;}
-  .attractions-list{gap:22px 18px;}
-  .attraction-card-body{padding:20px 20px 22px;}
-}
-@media (max-width:680px){
-  .attractions-group{padding:24px 0 30px;}
-  .attractions-group-head{grid-template-columns:1fr;gap:5px;margin-bottom:18px;}
-  .attractions-group-head h3{font-size:1.7rem;}
-  .attractions-group-time{grid-column:1;font-size:.75rem;}
-  .attractions-list{grid-template-columns:1fr;gap:20px;}
-  .attraction-credit{max-width:100%;margin-left:0;text-align:left;}
 }
 </style>
 </head>
@@ -671,6 +769,7 @@ body.lightbox-open{overflow:hidden;}
       <span class="phone-full">+7&nbsp;940&nbsp;953-94-39</span>
       <span class="phone-short">Позвонить</span>
     </a>
+    <a class="head-cta" href="#booking">Забронировать</a>
 
     <button class="menu-toggle" type="button" aria-label="Открыть меню разделов" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -713,7 +812,7 @@ body.lightbox-open{overflow:hidden;}
     <span></span><span></span>
   </button>
   <figure class="lightbox-figure">
-    <img class="lightbox-img" id="lightbox-img" src="assets/img/aframes-day.jpg" alt="">
+    <img class="lightbox-img" id="lightbox-img" src="assets/img/aframes-day.jpg" width="853" height="1137" alt="">
     <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
   </figure>
   <div class="lightbox-bar">
@@ -729,6 +828,7 @@ body.lightbox-open{overflow:hidden;}
   <div class="hero">
     <img class="hero-bg" src="assets/img/hero-sunset.jpg" width="1000" height="1250" alt="Домики-шалаши на закате, розовое небо и деревья над крышами" fetchpriority="high">
     <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-sentinel" aria-hidden="true"></div>
     <div class="shell hero-inner">
       <h1 id="hero-title">Шалаши у моря</h1>
       <p class="hero-sub">Шесть новых домиков-шалашей в Лыхны. До галечного пляжа три минуты, на территории общая кухня, мангальная зона и бар с раками.</p>
@@ -737,6 +837,12 @@ body.lightbox-open{overflow:hidden;}
         <a class="btn btn-light" href="#houses">Смотреть домики</a>
       </div>
     </div>
+  </div>
+
+  <div class="shell photo-ribbon" role="group" aria-label="Фотографии домиков и территории">
+    <button class="ribbon-card" type="button" data-lightbox data-gallery="ribbon" data-caption="Домики у сада" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Домики у сада"><img src="assets/img/gallery-exterior.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Домики-шалаши на зелёной лужайке в ясный день"></button>
+    <button class="ribbon-card" type="button" data-lightbox data-gallery="ribbon" data-caption="Кресло на веранде" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Кресло на веранде"><img src="assets/img/gallery-hammock.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Плетёное кресло на веранде с видом на цветущий сад"></button>
+    <button class="ribbon-card" type="button" data-lightbox data-gallery="ribbon" data-caption="Спальная зона наверху" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Открыть фото: Спальная зона наверху"><img src="assets/img/2nd.jpeg" width="1078" height="809" loading="lazy" decoding="async" alt="Спальная зона на втором уровне под скатом крыши"></button>
   </div>
 
   <div class="facts-band">
@@ -870,7 +976,7 @@ body.lightbox-open{overflow:hidden;}
   </div>
 </section>
 
-<div class="quote-band section-sand" aria-label="Цитата гостьи">
+<div class="quote-band" aria-label="Цитата гостьи">
   <div class="shell">
     <figure class="quote">
       <blockquote>Просыпаться под пение птиц, любоваться красивым закатом, нежиться в ласковом море.</blockquote>
@@ -1123,12 +1229,12 @@ body.lightbox-open{overflow:hidden;}
   </div>
 </section>
 
-<section class="section" id="reviews" data-section aria-labelledby="reviews-title">
+<section class="section reviews" id="reviews" data-section aria-labelledby="reviews-title">
   <div class="shell">
     <div class="reviews-head">
       <div>
-        <h2 id="reviews-title">13 отзывов, все на пятёрку</h2>
-        <p class="section-lead">Гости пишут про запах дерева, тишину, море и бар. Ниже несколько цитат; все отзывы можно прочитать на Картах.</p>
+        <h2 id="reviews-title">13 отзывов с Яндекс Карт</h2>
+        <p class="section-lead">Гости пишут про запах дерева, тишину, море и бар. Собрали все отзывы целиком, без сокращений и многоточий.</p>
       </div>
       <div class="rating">
         <a class="rating-num" href="https://yandex.ru/maps/org/ray_v_shalashe/216262601659/reviews/" target="_blank" rel="noopener" aria-label="4,9 на Яндекс Картах, открыть отзывы">4,9</a>
@@ -1136,41 +1242,239 @@ body.lightbox-open{overflow:hidden;}
       </div>
     </div>
 
-    <div class="review-grid">
-      <figure class="review">
-        <blockquote>«Домики уютные, чистые, новые, с запахом дерева. До моря две минуты неспешным шагом»</blockquote>
-        <figcaption>Марина, гостья, июль 2026</figcaption>
-      </figure>
-      <figure class="review">
-        <blockquote>«Очень красивое место: вокруг горы, море и потрясающая природа. Спокойно, тихо и по-настоящему отдыхаешь от городской суеты»</blockquote>
-        <figcaption>Клементина, гостья, август 2026</figcaption>
-      </figure>
-      <figure class="review">
-        <blockquote>«Двухуровневый чистый номер с высокими потолками, всегда приятно пахнет»</blockquote>
-        <figcaption>Анна, гостья, август 2026</figcaption>
-      </figure>
-      <figure class="review">
-        <blockquote>«Отдельный восторг: местная кухня и бар. Вкусное разливное пиво, коктейли, раки, креветки и мидии»</blockquote>
-        <figcaption>Светлана, гостья, июль 2026</figcaption>
-      </figure>
-      <figure class="review">
-        <blockquote>«До моря две минуты пешком, возле пляжа эвкалиптовая роща. Домики чистые и новые, есть всё для комфорта»</blockquote>
-        <figcaption>Владимир, гость, август 2026</figcaption>
-      </figure>
-      <figure class="review">
-        <blockquote>«Первый раз был в Абхазии и сразу повезло с жильём. Чистые домики, на пляже не так много людей»</blockquote>
-        <figcaption>Григорий, гость, август 2026</figcaption>
-      </figure>
+    <div class="review-rail-head">
+      <span>Листайте отзывы вбок</span>
+      <div class="review-rail-nav">
+        <button class="rail-btn" type="button" data-review-prev aria-label="Предыдущий отзыв">←</button>
+        <button class="rail-btn" type="button" data-review-next aria-label="Следующий отзыв">→</button>
+      </div>
     </div>
 
-    <div class="praise">
-      <h3>Что чаще всего хвалят</h3>
-      <div class="praise-item"><strong>Забота</strong><span>Мы рядом, но не навязываемся.</span></div>
-      <div class="praise-item"><strong>Чистота</strong><span>Новые домики, запах дерева, всё необходимое внутри.</span></div>
-      <div class="praise-item"><strong>Море</strong><span>Галечный пляж в трёх минутах, эвкалиптовая роща рядом.</span></div>
-      <div class="praise-item"><strong>Тишина</strong><span>Закрытая территория, вокруг сад и горы.</span></div>
-      <div class="praise-item"><strong>Бар</strong><span>Раки, креветки, мидии, крабы и свежее пиво.</span></div>
-      <div class="praise-item"><strong>С детьми</strong><span>Два уровня, большая душевая, просторная беседка.</span></div>
+    <div class="review-grid">
+      <article class="review" aria-label="Отзыв: Марина я, 28 июля 2026">
+        <div class="review-top">
+          <div class="review-person">
+            <span class="review-avatar" aria-hidden="true">М</span>
+            <div>
+              <h3 class="review-author">Марина я</h3>
+              <p class="review-date">28 июля 2026</p>
+            </div>
+          </div>
+          <span class="review-source">Яндекс Карты</span>
+        </div>
+        <p class="review-stars" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></p>
+        <blockquote class="review-text">
+          <p>Так ну с чего начать? До моря 2 минуты не спешным шагом, есть по близости магазины любого формата. Теперь про саму базу. Домики уютные, чистые, новые с запахом дерева.</p>
+          <p>Большая душевая и вполне комфортная лестница чтоб деток заселить наверх. Есть общая кухня с посудой (везти с собой не надо). На территории участка, рядом с домиками есть киоск с местным вкусным пивом (что крайне удобно для полного релакса на отдыхе)</p>
+          <p>А какие потрясающие креветки, мидии и раки это прям отдельно надо писать отзыв. Рекомендую очень попробовать.</p>
+          <p>Хозяева адекватные, где надо помогут, где не надо не лезут!!</p>
+          <p>Вообщем кайф одним словом!!!</p>
+          <p>Приезжайте, не кого не случайте, так-то отдыха как в Абхазии не найти.</p>
+        </blockquote>
+      </article>
+      <article class="review" aria-label="Отзыв: Клементина К., 9 августа 2026">
+        <div class="review-top">
+          <div class="review-person">
+            <span class="review-avatar" aria-hidden="true">К</span>
+            <div>
+              <h3 class="review-author">Клементина К.</h3>
+              <p class="review-date">9 августа 2026</p>
+            </div>
+          </div>
+          <span class="review-source">Яндекс Карты</span>
+        </div>
+        <p class="review-stars" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></p>
+        <blockquote class="review-text">
+          <p>Отдыхали в домиках «Рай в шалаше» в Абхазии - остались только приятные впечатления! Очень красивое место, вокруг горы, море и потрясающая природа. До моря совсем недалеко, поэтому каждый день наслаждались купанием и прогулками по побережью.</p>
+          <p>Сам домик уютный, чистый, всё необходимое для комфортного проживания есть. Особенно понравилась атмосфера - спокойно, тихо и по-настоящему отдыхаешь от городской суеты. Абхазия подарила нам море эмоций, а «Рай в шалаше» стал отличным местом для проживания.</p>
+          <p>Спасибо хозяевам за гостеприимство и уют! С удовольствием вернёмся сюда ещё раз.</p>
+        </blockquote>
+      </article>
+      <article class="review" aria-label="Отзыв: Дарья С., 28 июля 2026">
+        <div class="review-top">
+          <div class="review-person">
+            <span class="review-avatar" aria-hidden="true">Д</span>
+            <div>
+              <h3 class="review-author">Дарья С.</h3>
+              <p class="review-date">28 июля 2026</p>
+            </div>
+          </div>
+          <span class="review-source">Яндекс Карты</span>
+        </div>
+        <p class="review-stars" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></p>
+        <blockquote class="review-text">
+          <p>Хочется оставить положительный отзыв. Отдыхали в июле 2026 года, были большой шумной компанией- 5 семей и все с детьми. Новенькие просторные и очень уютные домики. Большая душевая, проблем с водой не было. Матрасы, подушки комфортные, имеется чистое постельное белье, фен, сушилка, вместительный холодильник в каждом домике. Территория огорожена, ухоженная, есть место для парковки авто. Беседка просторная, есть все кухонные принадлежности. Рядом расположены магазины. До моря идти пару минут, пляж чистый с навесами. Мы были с детьми и отдых вышел очень комфортный. Тихое безопасное место. Хозяйка очень приятная девушка, отзывчивая на помощь. С радостью вернемся ещё раз.</p>
+        </blockquote>
+      </article>
+      <article class="review" aria-label="Отзыв: Светлана Барышева, 12 августа 2026">
+        <div class="review-top">
+          <div class="review-person">
+            <span class="review-avatar" aria-hidden="true">С</span>
+            <div>
+              <h3 class="review-author">Светлана Барышева</h3>
+              <p class="review-date">12 августа 2026</p>
+            </div>
+          </div>
+          <span class="review-source">Яндекс Карты</span>
+        </div>
+        <p class="review-stars" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></p>
+        <blockquote class="review-text">
+          <p>Прекрасный душевный отдых у моря в новых домиках! Отдыхали в июле 2026 в Гудаутский район база отдыха</p>
+          <p>Рай в Шалаше и остались очень довольны. База совсем новая, домики-шалаши чистые, пахнут свежим деревом, внутри есть абсолютно всё для комфорта: удобные спальные места, кондиционер, санузел, посуда и стабильный Wi-Fi. Территория очень зеленая, ухоженная и закрытая, есть отличная мангальная зона и уютная беседка. Отдельный восторг - это местная кухня и бар! Здесь наливают самое вкусное разливное пиво и делают потрясающие коктейли, как алкогольные, так и безалкогольные. А для любителей морепродуктов тут настоящий гастрономический рай: раки и креветки безумно вкусные, а мидии и крабы - это просто что-то бомбическое! До моря буквально пару минут ходьбы. Пляж в этом районе галечный. Отдельное спасибо хозяевам за радушие, встретили как родных! Если ищете тишины, комфорта и вкусной еды на первой линии - вам точно сюда. Обязательно вернемся!</p>
+        </blockquote>
+      </article>
+      <article class="review" aria-label="Отзыв: Анна Овчаренко, 30 августа 2026">
+        <div class="review-top">
+          <div class="review-person">
+            <span class="review-avatar" aria-hidden="true">А</span>
+            <div>
+              <h3 class="review-author">Анна Овчаренко</h3>
+              <p class="review-date">30 августа 2026</p>
+            </div>
+          </div>
+          <span class="review-source">Яндекс Карты</span>
+        </div>
+        <p class="review-stars" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></p>
+        <blockquote class="review-text">
+          <p>Лучшее место, где мы отдыхали, а отдыхали мы много где. Приезжаем каждый год только сюда. Во-первых я балдею с номеров: двухуровневый чистый номер с высокими потолками, всегда приятно пахнет и есть все необходимое. Хозяева Рома и Нина отдельная тема, самые гостеприимные люди на свете, всегда переживают за гостей и помогут всем, чем могут. Еще можно у них заказать креветки, крабы, мидии, раки хорошего качества. Очень вкусно. Отдых там замечательный, по-абхазски душевный, вот только приехали и хочется обратно!</p>
+        </blockquote>
+      </article>
+      <article class="review" aria-label="Отзыв: Владимир Базилевич, 28 августа 2026">
+        <div class="review-top">
+          <div class="review-person">
+            <span class="review-avatar" aria-hidden="true">В</span>
+            <div>
+              <h3 class="review-author">Владимир Базилевич</h3>
+              <p class="review-date">28 августа 2026</p>
+            </div>
+          </div>
+          <span class="review-source">Яндекс Карты</span>
+        </div>
+        <p class="review-stars" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></p>
+        <blockquote class="review-text">
+          <p>Рай в шалаше это действительно то место куда хочется возвращаться каждый год, отдыхали в этом месте 2 года подряд, до моря 2 минуты пешком, возле моря есть эвкалиптовая роща, домики чистые совсем новые все есть для комфортного проживания, на территории летняя кухня мангальная зона, у хозяев еще есть свой ларёк всегда со свежим пивом, очень вкусными раками, креветками, мидиями, крабы, хозяева очень гостеприимный, мы супругой остались очень довольные.</p>
+        </blockquote>
+      </article>
+      <article class="review" aria-label="Отзыв: Ольга Кудрявцева, 9 августа 2026">
+        <div class="review-top">
+          <div class="review-person">
+            <span class="review-avatar" aria-hidden="true">О</span>
+            <div>
+              <h3 class="review-author">Ольга Кудрявцева</h3>
+              <p class="review-date">9 августа 2026</p>
+            </div>
+          </div>
+          <span class="review-source">Яндекс Карты</span>
+        </div>
+        <p class="review-stars" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></p>
+        <blockquote class="review-text">
+          <p>Шикарное место</p>
+          <p>Уютные, просторные и самое главное чистые домики со всеми удобствами.</p>
+          <p>Также большая летняя кухня, где можно не только готовить, но и также посидеть, отдохнуть компанией.</p>
+          <p>До моря пешком 1-2 минуты</p>
+          <p>Огромный плюс, это на территории бар)</p>
+          <p>Всегда свежие пиво, большой ассортимент напитков, а какие там морепродукты… ммммм, просто пальчики оближешь)</p>
+          <p>Раки, крабы, креветки, мидии-это просто мой рай)</p>
+        </blockquote>
+      </article>
+      <article class="review" aria-label="Отзыв: Елена Базилевич, 31 августа 2026">
+        <div class="review-top">
+          <div class="review-person">
+            <span class="review-avatar" aria-hidden="true">Е</span>
+            <div>
+              <h3 class="review-author">Елена Базилевич</h3>
+              <p class="review-date">31 августа 2026</p>
+            </div>
+          </div>
+          <span class="review-source">Яндекс Карты</span>
+        </div>
+        <p class="review-stars" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></p>
+        <blockquote class="review-text">
+          <p>Супер место я просто влюблена в Абхазию и базу Рай а Шалаше 2 год приезжаем и ещё приедем. Домики шикарные а запах в них свежего дерева. В домике все есть полотенца, шампуни, гели, фен, с собой можно ничего и не брать. В домике 2 двухспальные кровати на первом и втором этаже. Хозяева очень гостеприимные, общительные всегда помогут. К стате у хозяйки на территории есть бар "Креветка" отменное пиво, вкусный настоящий домашний коньяк, вино всегда свежие креветки, крабы, мидии.</p>
+        </blockquote>
+      </article>
+      <article class="review" aria-label="Отзыв: Алан, 8 августа 2026">
+        <div class="review-top">
+          <div class="review-person">
+            <span class="review-avatar" aria-hidden="true">А</span>
+            <div>
+              <h3 class="review-author">Алан</h3>
+              <p class="review-date">8 августа 2026</p>
+            </div>
+          </div>
+          <span class="review-source">Яндекс Карты</span>
+        </div>
+        <p class="review-stars" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></p>
+        <blockquote class="review-text">
+          <p>Деревянные дома невероятно уютные, пахнут настоящим деревом, внутри чисто, есть всё нужное для комфорта. Огромная благодарность хозяевам за радушие и заботу - встретили как родных, помогали по любым вопросам.</p>
+          <p>Нина спасибо вам за всё!</p>
+          <p>Обязательно вернемся снова!</p>
+        </blockquote>
+      </article>
+      <article class="review" aria-label="Отзыв: Григорий, 27 августа 2026">
+        <div class="review-top">
+          <div class="review-person">
+            <span class="review-avatar" aria-hidden="true">Г</span>
+            <div>
+              <h3 class="review-author">Григорий</h3>
+              <p class="review-date">27 августа 2026</p>
+            </div>
+          </div>
+          <span class="review-source">Яндекс Карты</span>
+        </div>
+        <p class="review-stars" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></p>
+        <blockquote class="review-text">
+          <p>Прекрасное место! Первый раз был в Абхазии и сразу повезло с жильём. Крайне отзывчивые и добрые хозяева, все домики чистые и красивые, 2 минуты до моря и на самом пляже не так много людей. В общем действительно рай в шалаше</p>
+        </blockquote>
+      </article>
+      <article class="review" aria-label="Отзыв: Евгения Г., 9 августа 2026">
+        <div class="review-top">
+          <div class="review-person">
+            <span class="review-avatar" aria-hidden="true">Е</span>
+            <div>
+              <h3 class="review-author">Евгения Г.</h3>
+              <p class="review-date">9 августа 2026</p>
+            </div>
+          </div>
+          <span class="review-source">Яндекс Карты</span>
+        </div>
+        <p class="review-stars" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></p>
+        <blockquote class="review-text">
+          <p>Уютные домики у моря: чисто, стильно, всё под рукой. До пляжа - 5 минут неспешным шагом. Отличный вариант для спокойного отдыха. Рекомендую!</p>
+        </blockquote>
+      </article>
+      <article class="review" aria-label="Отзыв: Оксана, 21 августа 2024">
+        <div class="review-top">
+          <div class="review-person">
+            <span class="review-avatar" aria-hidden="true">О</span>
+            <div>
+              <h3 class="review-author">Оксана</h3>
+              <p class="review-date">21 августа 2024</p>
+            </div>
+          </div>
+          <span class="review-source">Яндекс Карты</span>
+        </div>
+        <p class="review-stars" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></p>
+        <blockquote class="review-text">
+          <p>Если вам нужен полный релакс- вам сюда). Просыпаться под пение птиц, любоваться красивым закатом, нежиться в ласковом море. Домики уютные, оформлены со вкусом. В домиках - есть всё необходимое. Большой двор, есть места для машин, кухня, стиральная машинка. Гостеприимные хозяева заботливо включили сплит к нашему приезду. Благодарим за отличный отдых, ребёнок не хотел уезжать)</p>
+        </blockquote>
+      </article>
+      <article class="review" aria-label="Отзыв: Сергей, 23 июля 2026">
+        <div class="review-top">
+          <div class="review-person">
+            <span class="review-avatar" aria-hidden="true">С</span>
+            <div>
+              <h3 class="review-author">Сергей</h3>
+              <p class="review-date">23 июля 2026</p>
+            </div>
+          </div>
+          <span class="review-source">Яндекс Карты</span>
+        </div>
+        <p class="review-stars" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></p>
+        <blockquote class="review-text">
+          <p>Хорошие, утепленные домики, без скрипа и прочих проблем. Рядом кафе, магазины. Вернемся еще раз!</p>
+        </blockquote>
+      </article>
     </div>
 
     <div class="photo-strip">
@@ -1187,8 +1491,8 @@ body.lightbox-open{overflow:hidden;}
     </div>
 
     <div class="reviews-foot">
-      <a class="text-link" href="https://yandex.ru/maps/org/ray_v_shalashe/216262601659/reviews/" target="_blank" rel="noopener">Все отзывы на Яндекс Картах</a>
-      <span class="note">13 отзывов, средняя оценка 5,0.</span>
+      <a class="btn btn-light" href="https://yandex.ru/maps/org/ray_v_shalashe/216262601659/reviews/" target="_blank" rel="noopener">Все отзывы на Яндекс Картах</a>
+      <span class="note">Рейтинг и тексты отзывов: Яндекс Карты, декабрь 2026.</span>
     </div>
   </div>
 </section>
@@ -1338,6 +1642,7 @@ body.lightbox-open{overflow:hidden;}
 
   var header = document.getElementById("site-head");
   var hero = document.querySelector(".hero");
+  var headerSentinel = document.querySelector(".hero-sentinel");
   var menu = document.getElementById("mobile-menu");
   var menuToggle = document.querySelector(".menu-toggle");
   var menuClose = menu ? menu.querySelector(".menu-close") : null;
@@ -1351,7 +1656,7 @@ body.lightbox-open{overflow:hidden;}
       var entry = entries[0];
       header.classList.toggle("is-solid", !entry.isIntersecting);
     }, { rootMargin: "-72px 0px 0px 0px", threshold: 0 });
-    headerWatcher.observe(hero);
+    headerWatcher.observe(headerSentinel || hero);
   } else if(header){
     header.classList.add("is-solid");
   }
@@ -1480,6 +1785,12 @@ body.lightbox-open{overflow:hidden;}
       var button = lbItems[lbIndex];
       var img = button.querySelector("img");
       if(!img){ return; }
+      var imgWidth = img.getAttribute("width");
+      var imgHeight = img.getAttribute("height");
+      if(imgWidth && imgHeight){
+        lbImg.width = imgWidth;
+        lbImg.height = imgHeight;
+      }
       lbImg.src = img.currentSrc || img.src;
       lbImg.alt = img.alt || "";
       var text = lbCaptionFor(button);
@@ -1632,6 +1943,25 @@ body.lightbox-open{overflow:hidden;}
         field.addEventListener("input", function(){ clearError(id); });
         field.addEventListener("change", function(){ clearError(id); });
       }
+    });
+  }
+
+  /* mobile review rail */
+  var reviewRail = document.querySelector(".review-grid");
+  var reviewPrev = document.querySelector("[data-review-prev]");
+  var reviewNext = document.querySelector("[data-review-next]");
+  if(reviewRail && reviewPrev && reviewNext){
+    function reviewStep(){
+      var card = reviewRail.querySelector(".review");
+      var styles = window.getComputedStyle(reviewRail);
+      var gap = parseFloat(styles.columnGap) || parseFloat(styles.gap) || 12;
+      return card ? card.getBoundingClientRect().width + gap : reviewRail.clientWidth * .8;
+    }
+    reviewPrev.addEventListener("click", function(){
+      reviewRail.scrollBy({ left: -reviewStep(), behavior: reduce.matches ? "auto" : "smooth" });
+    });
+    reviewNext.addEventListener("click", function(){
+      reviewRail.scrollBy({ left: reviewStep(), behavior: reduce.matches ? "auto" : "smooth" });
     });
   }
 })();
