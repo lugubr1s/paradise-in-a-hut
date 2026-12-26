@@ -1600,32 +1600,33 @@ body.lightbox-open{overflow:hidden;}
       <form class="form" id="booking-form" novalidate>
         <div class="field">
           <label for="name">Как вас зовут</label>
-          <input class="input" id="name" name="name" type="text" autocomplete="name" placeholder="Имя" aria-describedby="name-error">
+          <input class="input" id="name" name="name" type="text" required minlength="2" maxlength="80" autocomplete="name" placeholder="Имя" aria-describedby="name-error">
           <p class="field-error" id="name-error" hidden></p>
         </div>
 
         <div class="field-row">
           <div class="field">
             <label for="date-in">Заезд</label>
-            <input class="input" id="date-in" name="date-in" type="date" aria-describedby="date-in-error">
+            <input class="input" id="date-in" name="date-in" type="date" required aria-describedby="date-in-error">
             <p class="field-error" id="date-in-error" hidden></p>
           </div>
           <div class="field">
             <label for="date-out">Выезд</label>
-            <input class="input" id="date-out" name="date-out" type="date" aria-describedby="date-out-error">
+            <input class="input" id="date-out" name="date-out" type="date" required aria-describedby="date-out-error">
             <p class="field-error" id="date-out-error" hidden></p>
           </div>
         </div>
 
         <div class="field">
           <label for="guests">Сколько гостей</label>
-          <input class="input" id="guests" name="guests" type="number" min="1" max="20" step="1" value="2" inputmode="numeric" aria-describedby="guests-error">
+          <input class="input" id="guests" name="guests" type="number" required min="1" max="20" step="1" value="2" inputmode="numeric" aria-describedby="guests-error">
           <p class="field-error" id="guests-error" hidden></p>
         </div>
 
         <div class="field">
           <label for="comment">Комментарий</label>
-          <textarea class="input" id="comment" name="comment" rows="3" placeholder="Дети, питомцы, трансфер, вопросы" aria-describedby="comment-hint"></textarea>
+          <textarea class="input" id="comment" name="comment" rows="3" maxlength="500" placeholder="Дети, питомцы, трансфер, вопросы" aria-describedby="comment-hint comment-error"></textarea>
+          <p class="field-error" id="comment-error" hidden></p>
           <p class="hint" id="comment-hint">Необязательно. Напишите то, что важно знать заранее.</p>
         </div>
 
@@ -2220,7 +2221,7 @@ body.lightbox-open{overflow:hidden;}
     error.textContent = message;
     error.hidden = false;
     field.setAttribute("aria-invalid", "true");
-    field.setAttribute("aria-describedby", id + "-error");
+    field.setAttribute("aria-describedby", id === "comment" ? "comment-hint comment-error" : id + "-error");
   }
   function clearError(id){
     var field = document.getElementById(id);
@@ -2231,53 +2232,79 @@ body.lightbox-open{overflow:hidden;}
     field.removeAttribute("aria-invalid");
   }
 
-  if(dateIn && dateOut){
-    dateIn.min = todayISO();
-    dateOut.min = todayISO();
-    dateIn.addEventListener("change", function(){
-      if(dateIn.value){
-        dateOut.min = addDays(dateIn.value, 1);
-        if(dateOut.value && dateOut.value <= dateIn.value){ dateOut.value = ""; }
-      } else {
-        dateOut.min = todayISO();
+  function updateBookingLimits(){
+    var today = todayISO();
+    var lastDay = addDays(today,730);
+    dateIn.min = today;
+    dateIn.max = addDays(lastDay,-1);
+    dateOut.max = lastDay;
+    var checkIn = dateIn.value;
+    dateOut.min = /^\d{4}-\d{2}-\d{2}$/.test(checkIn) && checkIn >= today && checkIn <= dateIn.max
+      ? addDays(checkIn,1) : addDays(today,1);
+  }
+
+  function bookingError(id){
+    var field = document.getElementById(id);
+    var value = field.value;
+    if(id === "name"){
+      var trimmed = value.trim();
+      if(trimmed.length < 2 || trimmed.length > 80 || !/^[\p{L}\p{M}][\p{L}\p{M} .'\u2019-]*$/u.test(trimmed) ||
+        (trimmed.match(/\p{L}/gu) || []).length < 2){
+        return "Введите имя (2–80 символов, без цифр и лишних знаков).";
       }
+    } else if(id === "date-in" || id === "date-out"){
+      if(!value || field.validity.badInput || !/^\d{4}-\d{2}-\d{2}$/.test(value)){
+        return id === "date-in" ? "Укажите корректную дату заезда." : "Укажите корректную дату выезда.";
+      }
+      if(value < todayISO()){ return "Дата не может быть в прошлом."; }
+      if(value > field.max){ return "Выберите дату в пределах ближайших двух лет."; }
+      if(id === "date-out" && value < field.min){ return "Дата выезда должна быть позже даты заезда."; }
+    } else if(id === "guests"){
+      var count = Number(value);
+      if(!/^\d+$/.test(value) || !Number.isInteger(count) || count < 1 || count > 20){
+        return "Введите целое число гостей от 1 до 20.";
+      }
+    } else if(id === "comment" && value.length > 500){
+      return "Комментарий не должен быть длиннее 500 символов.";
+    }
+    return "";
+  }
+
+  function validateBookingField(id){
+    var message = bookingError(id);
+    if(message){ setError(id,message); }
+    else { clearError(id); }
+    return !message;
+  }
+
+  if(dateIn && dateOut){
+    updateBookingLimits();
+    dateIn.addEventListener("input",updateBookingLimits);
+    dateIn.addEventListener("change",function(){
+      updateBookingLimits();
+      if(dateOut.value || dateOut.hasAttribute("aria-invalid")){ validateBookingField("date-out"); }
     });
+    [dateIn,dateOut].forEach(function(field){ field.addEventListener("focus",updateBookingLimits); });
   }
 
   if(form){
+    var bookingFields = ["name","date-in","date-out","guests","comment"];
     form.addEventListener("submit", function(event){
       event.preventDefault();
+      updateBookingLimits();
       var name = document.getElementById("name");
       var guests = document.getElementById("guests");
       var comment = document.getElementById("comment");
       var firstInvalid = null;
-      ["name", "date-in", "date-out", "guests"].forEach(clearError);
-
-      if(!name.value.trim() || name.value.trim().length < 2){
-        setError("name", "Напишите имя, чтобы мы знали, как к вам обращаться.");
-        firstInvalid = firstInvalid || name;
-      }
-      if(!dateIn.value){
-        setError("date-in", "Укажите дату заезда.");
-        firstInvalid = firstInvalid || dateIn;
-      }
-      if(!dateOut.value){
-        setError("date-out", "Укажите дату выезда.");
-        firstInvalid = firstInvalid || dateOut;
-      } else if(dateIn.value && dateOut.value <= dateIn.value){
-        setError("date-out", "Дата выезда должна быть позже заезда.");
-        firstInvalid = firstInvalid || dateOut;
-      }
-      var guestCount = Number(guests.value);
-      if(!guestCount || guestCount < 1 || guestCount > 20){
-        setError("guests", "Укажите число гостей от 1 до 20.");
-        firstInvalid = firstInvalid || guests;
-      }
+      bookingFields.forEach(function(id){
+        if(!validateBookingField(id)){ firstInvalid = firstInvalid || document.getElementById(id); }
+      });
       if(firstInvalid){
         firstInvalid.focus();
         status.hidden = true;
         return;
       }
+      var guestCount = Number(guests.value);
 
       var lines = [
         "Здравствуйте! Пишу с сайта «Рай в Шалаше».",
@@ -2293,11 +2320,17 @@ body.lightbox-open{overflow:hidden;}
       status.innerHTML = "Открыли WhatsApp с готовым сообщением. Если окно не появилось, <a href=\"" + url + "\" target=\"_blank\" rel=\"noopener\">откройте чат вручную</a>.";
     });
 
-    ["name", "date-in", "date-out", "guests"].forEach(function(id){
+    bookingFields.forEach(function(id){
       var field = document.getElementById(id);
       if(field){
-        field.addEventListener("input", function(){ clearError(id); });
-        field.addEventListener("change", function(){ clearError(id); });
+        field.addEventListener("input", function(){
+          status.hidden = true;
+          if(field.hasAttribute("aria-invalid")){ validateBookingField(id); }
+        });
+        field.addEventListener("change", function(){
+          status.hidden = true;
+          validateBookingField(id);
+        });
       }
     });
   }
