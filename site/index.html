@@ -2233,15 +2233,21 @@ body.lightbox-open{overflow:hidden;}
     field.removeAttribute("aria-invalid");
   }
 
-  function updateBookingLimits(){
+  function bookingDateBounds(){
     var today = todayISO();
     var lastDay = addDays(today,730);
-    dateIn.min = today;
-    dateIn.max = addDays(lastDay,-1);
-    dateOut.max = lastDay;
+    var lastArrival = addDays(lastDay,-1);
     var checkIn = dateIn.value;
-    dateOut.min = /^\d{4}-\d{2}-\d{2}$/.test(checkIn) && checkIn >= today && checkIn <= dateIn.max
+    var firstDeparture = /^\d{4}-\d{2}-\d{2}$/.test(checkIn) && checkIn >= today && checkIn <= lastArrival
       ? addDays(checkIn,1) : addDays(today,1);
+    return {today:today, lastDay:lastDay, lastArrival:lastArrival, firstDeparture:firstDeparture};
+  }
+  function updateBookingLimits(){
+    var limits = bookingDateBounds();
+    [[dateIn,"min",limits.today],[dateIn,"max",limits.lastArrival],
+      [dateOut,"min",limits.firstDeparture],[dateOut,"max",limits.lastDay]].forEach(function(entry){
+      if(entry[0].getAttribute(entry[1]) !== entry[2]){ entry[0].setAttribute(entry[1],entry[2]); }
+    });
   }
 
   function bookingError(id){
@@ -2254,12 +2260,13 @@ body.lightbox-open{overflow:hidden;}
         return "Введите имя (2–80 символов, без цифр и лишних знаков).";
       }
     } else if(id === "date-in" || id === "date-out"){
+      var limits = bookingDateBounds();
       if(!value || field.validity.badInput || !/^\d{4}-\d{2}-\d{2}$/.test(value)){
         return id === "date-in" ? "Укажите корректную дату заезда." : "Укажите корректную дату выезда.";
       }
-      if(value < todayISO()){ return "Дата не может быть в прошлом."; }
-      if(value > field.max){ return "Выберите дату в пределах ближайших двух лет."; }
-      if(id === "date-out" && value < field.min){ return "Дата выезда должна быть позже даты заезда."; }
+      if(value < limits.today){ return "Дата не может быть в прошлом."; }
+      if(value > (id === "date-in" ? limits.lastArrival : limits.lastDay)){ return "Выберите дату в пределах ближайших двух лет."; }
+      if(id === "date-out" && value < limits.firstDeparture){ return "Дата выезда должна быть позже даты заезда."; }
     } else if(id === "guests"){
       var count = Number(value);
       if(!/^\d+$/.test(value) || !Number.isInteger(count) || count < 1 || count > 20){
@@ -2280,12 +2287,14 @@ body.lightbox-open{overflow:hidden;}
 
   if(dateIn && dateOut){
     updateBookingLimits();
-    dateIn.addEventListener("input",updateBookingLimits);
-    dateIn.addEventListener("change",function(){
+    [dateIn,dateOut].forEach(function(field){
+      field.addEventListener("focus",updateBookingLimits);
+    });
+    dateIn.addEventListener("blur",function(){
       updateBookingLimits();
       if(dateOut.value || dateOut.hasAttribute("aria-invalid")){ validateBookingField("date-out"); }
     });
-    [dateIn,dateOut].forEach(function(field){ field.addEventListener("focus",updateBookingLimits); });
+    dateOut.addEventListener("blur",updateBookingLimits);
   }
 
   if(form){
@@ -2326,12 +2335,19 @@ body.lightbox-open{overflow:hidden;}
       if(field){
         field.addEventListener("input", function(){
           status.hidden = true;
-          if(field.hasAttribute("aria-invalid")){ validateBookingField(id); }
+          if(field.hasAttribute("aria-invalid")){
+            if(field.type !== "date" || !bookingError(id)){ validateBookingField(id); }
+          }
         });
         field.addEventListener("change", function(){
           status.hidden = true;
-          validateBookingField(id);
+          if(field.type !== "date" || document.activeElement !== field || !bookingError(id)){ validateBookingField(id); }
         });
+        if(field.type === "date"){
+          field.addEventListener("blur",function(){
+            if(field.value || field.validity.badInput || field.hasAttribute("aria-invalid")){ validateBookingField(id); }
+          });
+        }
       }
     });
   }
