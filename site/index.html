@@ -263,6 +263,13 @@ body.menu-open{overflow:hidden;}
   .hero-composition .photo-ribbon{position:absolute;inset:auto 0 clamp(54px,9svh,96px);margin:0 auto;padding:0;}
   .hero-composition .ribbon-card{width:var(--hero-photo-width);}
 }
+@media (min-width:1025px) and (prefers-reduced-motion:no-preference){
+  .hero-composition .ribbon-card{animation:hero-card-enter .86s cubic-bezier(.22,.61,.36,1) .18s backwards;}
+  .hero-composition .ribbon-card:nth-child(2){animation-delay:.32s;}
+  .hero-composition .ribbon-card:nth-child(3){animation-delay:.46s;}
+  .hero-composition .ribbon-card:focus-visible{animation:none;}
+  @keyframes hero-card-enter{from{opacity:0;translate:0 16px;}to{opacity:1;translate:0 0;}}
+}
 
 /* buttons */
 .btn{
@@ -422,6 +429,8 @@ body.menu-open{overflow:hidden;}
 .reviews-head .section-lead{max-width:52ch;color:rgba(246,244,234,.82);}
 .rating{display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding-top:2px;}
 .rating-num{font-family:var(--serif);font-size:clamp(3rem,4.6vw,4rem);line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-decoration:none;color:var(--honey);transition:color .16s ease;}
+.rating-num{display:inline-flex;align-items:center;gap:.16em;white-space:nowrap;}
+.rating-num .rating-star{display:block;flex:none;width:.64em;height:.64em;fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round;}
 .rating-num:hover{color:var(--cream);}
 .rating-meta{font-size:.8125rem;line-height:1.45;color:rgba(246,244,234,.78);text-align:right;}
 .review-grid{display:flex;align-items:flex-start;gap:14px;margin:0 -4px;padding:4px 4px 10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
@@ -480,8 +489,11 @@ body.review-dialog-open{overflow:hidden;}
   .review-dialog-text{padding:16px 18px 20px;}
 }
 @media (prefers-reduced-motion:no-preference){
-  .review-dialog[open]{animation:review-dialog-in .22s var(--ease-out) both;}
-  @keyframes review-dialog-in{from{opacity:0;transform:translateY(8px) scale(.98);}to{opacity:1;transform:none;}}
+  .review-dialog[open]{opacity:0;transform:translateY(10px) scale(.97);transition:opacity .44s cubic-bezier(.22,.61,.36,1),transform .44s cubic-bezier(.22,.61,.36,1);}
+  .review-dialog::backdrop{opacity:0;transition:opacity .44s cubic-bezier(.22,.61,.36,1);}
+  .review-dialog[open].is-visible{opacity:1;transform:none;}
+  .review-dialog.is-visible::backdrop{opacity:1;}
+  .review-dialog.is-closing,.review-dialog.is-closing::backdrop{transition-duration:.36s;}
 }
 
 .photo-strip{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(246,244,234,.16);}
@@ -699,6 +711,7 @@ body.lightbox-open{overflow:hidden;}
   .ribbon-card{width:164px;border-radius:20px;}
   .facts{padding:14px 0;}
   .fact{padding:0 12px;gap:5px;}
+  .fact.fact-cta{padding:14px 0 0;}
   .fact-num{font-size:1.8rem;}
   .fact-label{font-size:.72rem;}
   .body-cols{grid-template-columns:1fr;gap:18px;}
@@ -1341,7 +1354,7 @@ body.lightbox-open{overflow:hidden;}
         <p class="section-lead">Гости пишут про запах дерева, тишину, море и бар. Собрали все отзывы целиком, без сокращений и многоточий.</p>
       </div>
       <div class="rating">
-        <a class="rating-num" href="https://yandex.ru/maps/org/ray_v_shalashe/216262601659/reviews/" target="_blank" rel="noopener" aria-label="4,9 на Яндекс Картах, открыть отзывы">4,9</a>
+        <a class="rating-num" href="https://yandex.ru/maps/org/ray_v_shalashe/216262601659/reviews/" target="_blank" rel="noopener" aria-label="4,9 на Яндекс Картах, открыть отзывы">4,9<svg class="rating-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8 14.8 8.6 21.2 9.5 16.6 14 17.7 20.4 12 17.4 6.3 20.4 7.4 14 2.8 9.5 9.2 8.6Z"/></svg></a>
         <span class="rating-meta">на Яндекс Картах<br>13 отзывов</span>
       </div>
     </div>
@@ -2380,6 +2393,8 @@ body.lightbox-open{overflow:hidden;}
 
     var reviewDialog = document.getElementById("review-dialog");
     var reviewDialogTrigger = null;
+    var reviewDialogClosing = false;
+    var reviewDialogCloseTimer = null;
     function reviewRefreshTruncation(){
       if(!reviewDialog){ return; }
       reviewAll.forEach(function(card){
@@ -2403,7 +2418,7 @@ body.lightbox-open{overflow:hidden;}
       });
       reviewRail.addEventListener("click",function(event){
         var more = event.target.closest(".review-more");
-        if(!more || more.hidden){ return; }
+        if(!more || more.hidden || reviewDialog.open){ return; }
         var card = more.closest(".review");
         reviewDialogTrigger = more;
         reviewClearAuto();
@@ -2416,14 +2431,50 @@ body.lightbox-open{overflow:hidden;}
         dialogStars.setAttribute("aria-label",stars ? stars.getAttribute("aria-label") || "" : "");
         var dialogText = reviewDialog.querySelector("[data-review-dialog-text]");
         dialogText.replaceChildren.apply(dialogText,Array.from(card.querySelector(".review-text").childNodes).map(function(node){return node.cloneNode(true);}));
+        reviewDialogClosing = false;
+        reviewDialog.classList.remove("is-visible","is-closing");
         reviewDialog.showModal();
         dialogText.scrollTop = 0;
         document.body.classList.add("review-dialog-open");
         reviewDialog.querySelector(".review-dialog-close").focus({preventScroll:true});
+        getComputedStyle(reviewDialog).opacity;
+        getComputedStyle(reviewDialog,"::backdrop").opacity;
+        reviewDialog.classList.add("is-visible");
       });
-      reviewDialog.querySelector(".review-dialog-close").addEventListener("click",function(){ reviewDialog.close(); });
-      reviewDialog.addEventListener("click",function(event){ if(event.target === reviewDialog){ reviewDialog.close(); } });
+      function finishReviewDialogClose(){
+        clearTimeout(reviewDialogCloseTimer);
+        reviewDialogCloseTimer = null;
+        if(reviewDialog.open){ reviewDialog.close(); }
+      }
+      function closeReviewDialog(){
+        if(!reviewDialog.open || reviewDialogClosing){ return; }
+        var opacity = Number(getComputedStyle(reviewDialog).opacity);
+        reviewDialogClosing = true;
+        reviewDialog.classList.add("is-closing");
+        reviewDialog.classList.remove("is-visible");
+        if(reduce.matches || opacity < .001){ finishReviewDialogClose(); }
+        else { reviewDialogCloseTimer = setTimeout(finishReviewDialogClose,900); }
+      }
+      reviewDialog.querySelector(".review-dialog-close").addEventListener("click",closeReviewDialog);
+      reviewDialog.addEventListener("click",function(event){ if(event.target === reviewDialog){ closeReviewDialog(); } });
+      reviewDialog.addEventListener("cancel",function(event){
+        event.preventDefault();
+        closeReviewDialog();
+      });
+      reviewDialog.addEventListener("transitionend",function(event){
+        if(reviewDialogClosing && event.target === reviewDialog && !event.pseudoElement && event.propertyName === "opacity"){
+          finishReviewDialogClose();
+        }
+      });
+      if(reduce.addEventListener){ reduce.addEventListener("change",function(){
+        if(reduce.matches && reviewDialogClosing){ finishReviewDialogClose(); }
+      }); }
       reviewDialog.addEventListener("close",function(){
+        if(reviewDialog.open){ return; }
+        clearTimeout(reviewDialogCloseTimer);
+        reviewDialogCloseTimer = null;
+        reviewDialogClosing = false;
+        reviewDialog.classList.remove("is-visible","is-closing");
         document.body.classList.remove("review-dialog-open");
         var trigger = reviewDialogTrigger;
         reviewDialogTrigger = null;
